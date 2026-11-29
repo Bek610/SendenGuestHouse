@@ -116,8 +116,34 @@ html,body{overflow-x:clip}
 .price li::before{content:"✓";font-weight:800;color:var(--gold)}
 .price .mnt{opacity:.85;font-size:.95rem}
 .price .btn{justify-content:center}
-.shots{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:26px}
-.shots div{aspect-ratio:4/3;max-width:100%;border-radius:12px;border:1.5px dashed var(--line);display:grid;place-items:center;text-align:center;padding:8px;font-size:.8rem;color:var(--muted);background:var(--surface)}
+.shots{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:26px}
+.shots button,.pgrid button,.bldg{display:block;width:100%;padding:0;border:0;background:var(--blue-soft);border-radius:12px;overflow:hidden;cursor:zoom-in;position:relative;font:inherit;color:#fff;text-align:left}
+.shots img,.pgrid img,.bldg img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.shots button{aspect-ratio:3/4}
+.shots span,.bldg span{position:absolute;inset:auto 0 0 0;padding:22px 10px 8px;background:linear-gradient(transparent,rgba(5,10,20,.72));font-size:.82rem;font-weight:700}
+.shots button:hover img,.pgrid button:hover img,.bldg:hover img{transform:scale(1.04)}
+.more{display:inline-block;margin-top:12px;font-weight:800;color:var(--blue);text-decoration:none}
+.ptabs{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px}
+.ptabs button{border:1.5px solid var(--line);background:var(--surface);color:var(--fg);border-radius:999px;padding:9px 16px;font:inherit;font-weight:700;font-size:.9rem;cursor:pointer;min-height:44px}
+.ptabs button[aria-selected="true"]{background:var(--blue);border-color:var(--blue);color:var(--on-blue)}
+.pgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.pgrid figure{margin:0;display:grid;gap:6px}
+.pgrid figure[hidden]{display:none}
+.pgrid button{aspect-ratio:3/4}
+.pgrid figcaption{font-size:.85rem;color:var(--muted);line-height:1.35}
+@media (max-width:860px){.pgrid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:560px){.pgrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.shots{gap:8px}}
+.bldg{max-width:260px;aspect-ratio:3/4}
+.lb{position:fixed;inset:0;z-index:50;background:rgba(5,8,14,.94);display:flex;align-items:center;justify-content:center;padding:max(16px,env(safe-area-inset-top)) 56px max(16px,env(safe-area-inset-bottom))}
+.lb[hidden]{display:none}
+.lb figure{margin:0;display:grid;gap:10px;justify-items:center;max-height:100%}
+.lb img{max-width:100%;max-height:calc(100dvh - 110px);border-radius:8px;object-fit:contain}
+.lb figcaption{color:#e8ecf2;font-size:.95rem;text-align:center}
+.lb figcaption small{opacity:.7;margin-left:6px}
+.lb-x,.lb-nav{position:absolute;background:rgba(255,255,255,.12);color:#fff;border:0;border-radius:999px;width:44px;height:44px;font-size:1.5rem;line-height:1;cursor:pointer}
+.lb-x{top:max(14px,env(safe-area-inset-top));right:14px;font-size:1.1rem}
+.lb-prev{left:8px;top:50%;transform:translateY(-50%)}.lb-next{right:8px;top:50%;transform:translateY(-50%)}
+@media (max-width:560px){.lb{padding-inline:8px}.lb-nav{top:auto;bottom:max(14px,env(safe-area-inset-bottom));transform:none}.lb img{max-height:calc(100dvh - 150px)}}
 
 /* why */
 .why{background:var(--surface);border-block:1px solid var(--line)}
@@ -287,6 +313,7 @@ footer .credits a{color:inherit}
     <a class="brand" href="#top"><img src="/brand/senden-mark-sm.png" alt="" width="44" height="44"><span class="bt"><span>Senden</span><small>Guest House</small></span></a>
     <nav class="links">
       <a href="#apartment" class="t" data-en="The home">Байр</a>
+      <a href="#photos" class="t" data-en="Photos">Зураг</a>
       <a href="#discover" class="t" data-en="Discover">Аялах газрууд</a>
       <a href="#tours" class="t" data-en="Tours">Аялал</a>
       <a href="#info" class="t" data-en="Transfers & payment">Тосох, төлбөр</a>
@@ -334,13 +361,14 @@ footer .credits a{color:inherit}
         <div><b>1</b><p><span class="t" data-en="Spacious living room">Өргөн зочны өрөө</span><small class="t" data-en="Room to relax together">Хамтдаа тухлах зай</small></p></div>
         <div><b>6</b><p><span class="t" data-en="Large kitchen with a table for six">6 хүний ширээтэй том гал тогоо</span><small class="t" data-en="Room to gather around one table">Бүгдээрээ нэг ширээ тойрон суух зай</small></p></div>
         <div><b>1</b><p><span class="t" data-en="Bathroom with shower and toilet">Шүршүүртэй ариун цэврийн өрөө</span><small class="t" data-en="One shared bathroom">Нэг ариун цэврийн өрөө</small></p></div>
-        <div><b>✓</b><p><span class="t" data-en="Washing machine">Угаалгын машин</span><small class="t" data-en="Handy for longer trips">Удаан хугацаагаар байрлахад тохиромжтой</small></p></div>
+        <div><b>✓</b><p><span class="t" data-en="Washer and dryer">Угаалгын болон хатаагч машин</span><small class="t" data-en="Handy for longer trips">Удаан хугацаагаар байрлахад тохиромжтой</small></p></div>
       </div>
       <div class="shots">
-        <div class="t" data-en="Bedroom photo coming soon">Унтлагын өрөөний зураг удахгүй нэмэгдэнэ</div>
-        <div class="t" data-en="Kitchen photo coming soon">Гал тогооны зураг удахгүй нэмэгдэнэ</div>
-        <div class="t" data-en="Living room photo coming soon">Зочны өрөөний зураг удахгүй нэмэгдэнэ</div>
+        <button type="button" data-i="0"><img loading="lazy" decoding="async" src="/photos/living-room-sm.jpg" width="720" height="960" alt="Living room"><span class="t" data-en="Living room">Зочны өрөө</span></button>
+        <button type="button" data-i="6"><img loading="lazy" decoding="async" src="/photos/bedroom-window-sm.jpg" width="720" height="960" alt="Bedrooms"><span class="t" data-en="Bedrooms">Унтлагын өрөө</span></button>
+        <button type="button" data-i="5"><img loading="lazy" decoding="async" src="/photos/kitchen-sm.jpg" width="720" height="960" alt="Kitchen"><span class="t" data-en="Kitchen">Гал тогоо</span></button>
       </div>
+      <a class="more t" href="#photos" data-en="See all 18 photos →">Бүх 18 зургийг харах →</a>
     </div>
     <aside class="price">
       <div class="eyebrow" style="color:inherit;opacity:.8"><span class="t" data-en="Whole home">Бүтэн байр</span></div>
@@ -358,6 +386,29 @@ footer .credits a{color:inherit}
     </aside>
   </div>
 </section>
+
+<section id="photos">
+  <div class="wrap">
+    <div class="head">
+      <div class="eyebrow t" data-en="Photos">Зураг</div>
+      <h2 class="t" data-en="Take a look inside">Байрны дотор талтай танилцаарай</h2>
+      <p class="lead t" data-en="Real photos of the apartment. Tap any photo to see it full screen.">Байрны бодит зургууд. Зураг дээр дарж томоор харна уу.</p>
+    </div>
+    <div class="ptabs" role="tablist" aria-label="Photo categories">
+      <button type="button" role="tab" data-cat="all" aria-selected="true" class="t" data-en="All">Бүгд</button><button type="button" role="tab" data-cat="living" aria-selected="false" class="t" data-en="Living areas">Зочны өрөө</button><button type="button" role="tab" data-cat="bedroom" aria-selected="false" class="t" data-en="Bedrooms">Унтлагын өрөө</button><button type="button" role="tab" data-cat="kitchen" aria-selected="false" class="t" data-en="Kitchen">Гал тогоо</button><button type="button" role="tab" data-cat="bathroom" aria-selected="false" class="t" data-en="Bathroom">Ариун цэврийн өрөө</button><button type="button" role="tab" data-cat="building" aria-selected="false" class="t" data-en="Building">Барилга</button>
+    </div>
+    <div class="pgrid" id="pgrid">
+      <figure class="ph" data-cat="living"><button type="button" data-i="0" aria-label="Living room"><img loading="lazy" decoding="async" src="/photos/living-room-sm.jpg" width="720" height="960" alt="Living room"></button><figcaption class="t" data-en="Living room">Зочны өрөө</figcaption></figure><figure class="ph" data-cat="living"><button type="button" data-i="1" aria-label="Sofa corner in the living room"><img loading="lazy" decoding="async" src="/photos/living-sofa-sm.jpg" width="720" height="960" alt="Sofa corner in the living room"></button><figcaption class="t" data-en="Sofa corner in the living room">Тухтай буйдан, зочны өрөө</figcaption></figure><figure class="ph" data-cat="living"><button type="button" data-i="2" aria-label="Entrance and living room"><img loading="lazy" decoding="async" src="/photos/entrance-living-sm.jpg" width="720" height="960" alt="Entrance and living room"></button><figcaption class="t" data-en="Entrance and living room">Үүдний хэсэг ба зочны өрөө</figcaption></figure><figure class="ph" data-cat="living"><button type="button" data-i="3" aria-label="Sunny window corner"><img loading="lazy" decoding="async" src="/photos/window-corner-sm.jpg" width="720" height="960" alt="Sunny window corner"></button><figcaption class="t" data-en="Sunny window corner">Нарлаг цонхны булан</figcaption></figure><figure class="ph" data-cat="living"><button type="button" data-i="4" aria-label="Hallway to the kitchen"><img loading="lazy" decoding="async" src="/photos/hallway-sm.jpg" width="720" height="960" alt="Hallway to the kitchen"></button><figcaption class="t" data-en="Hallway to the kitchen">Коридор, гал тогоо руу</figcaption></figure><figure class="ph" data-cat="kitchen"><button type="button" data-i="5" aria-label="Kitchen with a table for six"><img loading="lazy" decoding="async" src="/photos/kitchen-sm.jpg" width="720" height="960" alt="Kitchen with a table for six"></button><figcaption class="t" data-en="Kitchen with a table for six">6 хүний ширээтэй гал тогоо</figcaption></figure><figure class="ph" data-cat="bedroom"><button type="button" data-i="6" aria-label="Two-level beds by the window"><img loading="lazy" decoding="async" src="/photos/bedroom-window-sm.jpg" width="720" height="960" alt="Two-level beds by the window"></button><figcaption class="t" data-en="Two-level beds by the window">Цонхны дэргэдэх хоёр давхар ор</figcaption></figure><figure class="ph" data-cat="bedroom"><button type="button" data-i="7" aria-label="Lower bed with a reading light"><img loading="lazy" decoding="async" src="/photos/bedroom-lower-bed-sm.jpg" width="720" height="960" alt="Lower bed with a reading light"></button><figcaption class="t" data-en="Lower bed with a reading light">Уншлагын гэрэлтэй доод ор</figcaption></figure><figure class="ph" data-cat="bedroom"><button type="button" data-i="8" aria-label="Fresh linen and towels for every guest"><img loading="lazy" decoding="async" src="/photos/bedroom-linen-sm.jpg" width="720" height="960" alt="Fresh linen and towels for every guest"></button><figcaption class="t" data-en="Fresh linen and towels for every guest">Зочин бүрт цэвэр цагаан хэрэглэл, алчуур</figcaption></figure><figure class="ph" data-cat="bedroom"><button type="button" data-i="9" aria-label="Bedroom"><img loading="lazy" decoding="async" src="/photos/bedroom-2-sm.jpg" width="720" height="960" alt="Bedroom"></button><figcaption class="t" data-en="Bedroom">Унтлагын өрөө</figcaption></figure><figure class="ph" data-cat="bedroom"><button type="button" data-i="10" aria-label="Bed by the window"><img loading="lazy" decoding="async" src="/photos/bedroom-bed-window-sm.jpg" width="720" height="960" alt="Bed by the window"></button><figcaption class="t" data-en="Bed by the window">Цонхны дэргэдэх ор</figcaption></figure><figure class="ph" data-cat="bedroom"><button type="button" data-i="11" aria-label="A privacy curtain on every bed"><img loading="lazy" decoding="async" src="/photos/bedroom-curtains-sm.jpg" width="720" height="960" alt="A privacy curtain on every bed"></button><figcaption class="t" data-en="A privacy curtain on every bed">Ор бүр хөшигтэй</figcaption></figure><figure class="ph" data-cat="bedroom"><button type="button" data-i="12" aria-label="Bright corner with a table and chairs"><img loading="lazy" decoding="async" src="/photos/bedroom-sitting-sm.jpg" width="720" height="960" alt="Bright corner with a table and chairs"></button><figcaption class="t" data-en="Bright corner with a table and chairs">Ширээ, сандалтай гэрэлтэй булан</figcaption></figure><figure class="ph" data-cat="bedroom"><button type="button" data-i="13" aria-label="Sitting area in the bedroom"><img loading="lazy" decoding="async" src="/photos/bedroom-corner-sm.jpg" width="720" height="960" alt="Sitting area in the bedroom"></button><figcaption class="t" data-en="Sitting area in the bedroom">Унтлагын өрөөний суух хэсэг</figcaption></figure><figure class="ph" data-cat="bathroom"><button type="button" data-i="14" aria-label="Bathroom with shower"><img loading="lazy" decoding="async" src="/photos/bathroom-sm.jpg" width="720" height="960" alt="Bathroom with shower"></button><figcaption class="t" data-en="Bathroom with shower">Шүршүүртэй ариун цэврийн өрөө</figcaption></figure><figure class="ph" data-cat="bathroom"><button type="button" data-i="15" aria-label="Shower and smart toilet"><img loading="lazy" decoding="async" src="/photos/bathroom-shower-sm.jpg" width="720" height="960" alt="Shower and smart toilet"></button><figcaption class="t" data-en="Shower and smart toilet">Шүршүүр, ухаалаг суултуур</figcaption></figure><figure class="ph" data-cat="bathroom"><button type="button" data-i="16" aria-label="Washer and dryer"><img loading="lazy" decoding="async" src="/photos/bathroom-laundry-sm.jpg" width="720" height="960" alt="Washer and dryer"></button><figcaption class="t" data-en="Washer and dryer">Угаалгын болон хатаагч машин</figcaption></figure><figure class="ph" data-cat="building"><button type="button" data-i="17" aria-label="Our building: 3rd floor above Ugooj Minimarket"><img loading="lazy" decoding="async" src="/photos/building-sm.jpg" width="720" height="960" alt="Our building: 3rd floor above Ugooj Minimarket"></button><figcaption class="t" data-en="Our building: 3rd floor above Ugooj Minimarket">Манай байр: Өгөөж минимаркетын 3 давхарт</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<div class="lb" id="lb" hidden role="dialog" aria-modal="true" aria-label="Photo viewer">
+  <button type="button" class="lb-x" id="lbX" aria-label="Close">✕</button>
+  <button type="button" class="lb-nav lb-prev" id="lbPrev" aria-label="Previous">‹</button>
+  <figure><img id="lbImg" alt=""><figcaption><span id="lbCap"></span> <small id="lbNum"></small></figcaption></figure>
+  <button type="button" class="lb-nav lb-next" id="lbNext" aria-label="Next">›</button>
+</div>
 
 <section class="why">
   <div class="wrap">
@@ -500,6 +551,7 @@ footer .credits a{color:inherit}
     <div style="display:grid;gap:14px">
       <div class="eyebrow t" data-en="Location">Байршил</div>
       <p class="addr t" data-en="3rd floor above Ugooj store, Khugjil complex, Zuunmod, Töv Province">Төв аймаг, Зуунмод сум, Хөгжил хотхон, Өгөөж дэлгүүрийн 3 давхарт</p>
+      <button type="button" class="bldg" data-i="17"><img loading="lazy" decoding="async" src="/photos/building-sm.jpg" width="720" height="960" alt="Senden Guest House building above Ugooj Minimarket"><span class="t" data-en="Look for the Ugooj Minimarket sign">«Өгөөж минимаркет» гэсэн хаягтай барилга</span></button>
       <a class="btn ghost t" style="justify-self:start" target="_blank" rel="noopener" href="https://www.google.com/maps/place/%D3%A8%D0%B3%D3%A9%D3%A9%D0%B6+%D1%85%D2%AF%D0%BD%D1%81%D0%BD%D0%B8%D0%B9+%D0%B4%D1%8D%D0%BB%D0%B3%D2%AF%D2%AF%D1%80/@47.7081703,106.9451021,19.67z/data=!4m15!1m8!3m7!1s0x5d96a34c4e1e89bf:0x60209626f83b5052!2sZuunmod,+T%C3%B6v,+Mongolia!3b1!8m2!3d47.7023117!4d106.9605429!16zL20vMDVnYzdo!3m5!1s0x5d96a30034618cb1:0x8aa7422731dc8ca4!8m2!3d47.7080313!4d106.9461033!16s%2Fg%2F11vr953fq4?entry=ttu" data-en="Open in Google Maps">Google Maps дээр нээх</a>
     </div>
     <ul class="near">
@@ -621,14 +673,14 @@ function setLang(l){
   document.querySelectorAll(".t").forEach(el=>{el.textContent=T(el.dataset.mn,el.dataset.en)});
   document.querySelectorAll(".lang button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.l===l));
   try{localStorage.setItem("sgh-lang",l)}catch(e){}
-  render();total();showAvail();
+  render();total();showAvail();if(!$("lb").hidden)lbShow();
   splitWords(document.querySelector(".hero h1"),document.querySelector(".hero h1").textContent);
   splitWords($("stmt"),STMT[l]||STMT.en);stmtWords=[...document.querySelectorAll("#stmt .w")];
   if(window.__motionReady)tagReveal();
 }
 let stmtWords=[];
 function tagReveal(){
-  const groups=[[".head",""],[".rooms > div",""],[".why .item",""],[".gal figure","s"],[".tlist li",""],[".feature .ftext > *",""],[".card",""],[".loc > *",""],[".contact > *",""],["#bookForm","s"],[".shots > div","s"],[".badges",""]];
+  const groups=[[".head",""],[".rooms > div",""],[".why .item",""],[".gal figure","s"],[".tlist li",""],[".feature .ftext > *",""],[".card",""],[".loc > *",""],[".contact > *",""],["#bookForm","s"],[".shots > button","s"],[".pgrid figure","s"],[".badges",""]];
   groups.forEach(([sel,kind])=>document.querySelectorAll(sel).forEach((el,i)=>{if(el.dataset.r!==undefined)return;el.dataset.r=kind;el.style.setProperty("--d",i%6);io&&io.observe(el)}));
   document.querySelectorAll(".feature .fimg").forEach(el=>{if(el.dataset.r===undefined){el.dataset.r=el.closest(".rev")?"r":"l";io&&io.observe(el)}});
   const pr=document.querySelector(".price");if(pr&&pr.dataset.r===undefined){pr.dataset.r="r";io&&io.observe(pr)}
@@ -757,6 +809,25 @@ $("claimBtn").addEventListener("click",()=>{
       $("paybox").hidden=true;$("payNote").textContent=`Баярлалаа! Бид дансаа шалгаад таны захиалгыг баталгаажуулна (код: ${payOrder.code}).`;$("payNote").hidden=false})
     .catch(()=>{b.disabled=false;b.textContent="Шилжүүлсэн";$("payErr").textContent="Илгээж чадсангүй. Дахин оролдох эсвэл 9901 2835 руу залгана уу.";$("payErr").hidden=false});
 });
+const PH=[{"s": "living-room", "mn": "Зочны өрөө", "en": "Living room"}, {"s": "living-sofa", "mn": "Тухтай буйдан, зочны өрөө", "en": "Sofa corner in the living room"}, {"s": "entrance-living", "mn": "Үүдний хэсэг ба зочны өрөө", "en": "Entrance and living room"}, {"s": "window-corner", "mn": "Нарлаг цонхны булан", "en": "Sunny window corner"}, {"s": "hallway", "mn": "Коридор, гал тогоо руу", "en": "Hallway to the kitchen"}, {"s": "kitchen", "mn": "6 хүний ширээтэй гал тогоо", "en": "Kitchen with a table for six"}, {"s": "bedroom-window", "mn": "Цонхны дэргэдэх хоёр давхар ор", "en": "Two-level beds by the window"}, {"s": "bedroom-lower-bed", "mn": "Уншлагын гэрэлтэй доод ор", "en": "Lower bed with a reading light"}, {"s": "bedroom-linen", "mn": "Зочин бүрт цэвэр цагаан хэрэглэл, алчуур", "en": "Fresh linen and towels for every guest"}, {"s": "bedroom-2", "mn": "Унтлагын өрөө", "en": "Bedroom"}, {"s": "bedroom-bed-window", "mn": "Цонхны дэргэдэх ор", "en": "Bed by the window"}, {"s": "bedroom-curtains", "mn": "Ор бүр хөшигтэй", "en": "A privacy curtain on every bed"}, {"s": "bedroom-sitting", "mn": "Ширээ, сандалтай гэрэлтэй булан", "en": "Bright corner with a table and chairs"}, {"s": "bedroom-corner", "mn": "Унтлагын өрөөний суух хэсэг", "en": "Sitting area in the bedroom"}, {"s": "bathroom", "mn": "Шүршүүртэй ариун цэврийн өрөө", "en": "Bathroom with shower"}, {"s": "bathroom-shower", "mn": "Шүршүүр, ухаалаг суултуур", "en": "Shower and smart toilet"}, {"s": "bathroom-laundry", "mn": "Угаалгын болон хатаагч машин", "en": "Washer and dryer"}, {"s": "building", "mn": "Манай байр: Өгөөж минимаркетын 3 давхарт", "en": "Our building: 3rd floor above Ugooj Minimarket"}];
+// Галерейн ангилал
+document.querySelectorAll(".ptabs button").forEach(b=>b.addEventListener("click",()=>{
+  const c=b.dataset.cat;document.querySelectorAll(".ptabs button").forEach(x=>x.setAttribute("aria-selected",x===b));
+  document.querySelectorAll("#pgrid figure").forEach(f=>f.hidden=c!=="all"&&f.dataset.cat!==c);
+}));
+// Томруулж харах (lightbox): сум, товчлуур, шудрах
+let lbList=[],lbPos=0,lbBack=null;
+function lbShow(){const x=PH[lbList[lbPos]];$("lbImg").src="/photos/"+x.s+".jpg";$("lbImg").alt=T(x.mn,x.en);$("lbCap").textContent=T(x.mn,x.en);$("lbNum").textContent=(lbPos+1)+" / "+lbList.length}
+function lbOpen(i,btn){const vis=[...document.querySelectorAll("#pgrid figure:not([hidden]) button")].map(b=>+b.dataset.i);
+  lbList=vis.includes(i)?vis:PH.map((_,k)=>k);lbPos=lbList.indexOf(i);lbBack=btn;$("lb").hidden=false;document.body.style.overflow="hidden";lbShow();$("lbX").focus()}
+function lbClose(){$("lb").hidden=true;document.body.style.overflow="";if(lbBack)lbBack.focus()}
+const lbStep=d=>{lbPos=(lbPos+d+lbList.length)%lbList.length;lbShow()};
+document.addEventListener("click",e=>{const b=e.target.closest("button[data-i]");if(b)lbOpen(+b.dataset.i,b)});
+$("lbX").onclick=lbClose;$("lbPrev").onclick=()=>lbStep(-1);$("lbNext").onclick=()=>lbStep(1);
+$("lb").addEventListener("click",e=>{if(e.target.id==="lb")lbClose()});
+document.addEventListener("keydown",e=>{if($("lb").hidden)return;if(e.key==="Escape")lbClose();else if(e.key==="ArrowLeft")lbStep(-1);else if(e.key==="ArrowRight")lbStep(1)});
+let tx=null;$("lb").addEventListener("touchstart",e=>{tx=e.touches[0].clientX},{passive:true});
+$("lb").addEventListener("touchend",e=>{if(tx===null)return;const dx=e.changedTouches[0].clientX-tx;if(Math.abs(dx)>45)lbStep(dx<0?1:-1);tx=null});
 $("copyBtn").addEventListener("click",()=>{
   navigator.clipboard.writeText($("sumText").textContent).then(()=>{$("copyBtn").textContent=T("Хуулсан","Copied")})
   .catch(()=>{const r=document.createRange();r.selectNodeContents($("sumText"));const s=getSelection();s.removeAllRanges();s.addRange(r)});
