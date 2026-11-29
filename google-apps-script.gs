@@ -113,8 +113,13 @@ function book_(d) {
   const guests = Math.min(Math.max(parseInt(d.guests, 10) || 1, 1), 5);
   const nights = Math.round((parseDate_(d.checkout) - parseDate_(d.checkin)) / 864e5);
   const tr = TRANSFERS[d.transfer] || null;
-  const weekly = nights >= 7 ? 0.85 : 1;   // 7+ шөнө: 15% хөнгөлөлт
-  const totalUsd = Math.round((nights * RATES_USD[guests] * weekly + (tr ? tr[1] * TRANSFER_USD : 0)) * 100) / 100;
+  const kids = Math.min(Math.max(parseInt(d.kids, 10) || 0, 0), 4);
+  if (guests + kids > 5) return { ok: false, error: 'too many guests' };
+  // 7+ шөнө: 15%; буцаалтгүй: 10% (хамт хэрэглэгдэхгүй). Хүүхэд үнэгүй — үнэ насанд хүрэгчдээр.
+  const nonref = nights < 7 && d.plan === 'nr';
+  const factor = nights >= 7 ? 0.85 : (nonref ? 0.9 : 1);
+  const planText = nights >= 7 ? 'Энгийн, 7+ шөнө −15%' : (nonref ? 'Буцаалтгүй −10%' : 'Энгийн');
+  const totalUsd = Math.round((nights * RATES_USD[guests] * factor + (tr ? tr[1] * TRANSFER_USD : 0)) * 100) / 100;
   const deposit = depositMnt_(guests);
   const mn = !d.lang || d.lang === 'mn';   // ru/zh/ko/en зочид — гадаад, ирэхдээ төлнө
 
@@ -128,8 +133,8 @@ function book_(d) {
     code = newCode_(sh);
     const row = new Array(HEADERS.length).fill('');
     row[C.date] = new Date(); row[C.status] = ST.NEW; row[C.name] = d.name; row[C.phone] = "'" + d.phone;
-    row[C.room] = 'Бүтэн байр'; row[C.in] = d.checkin; row[C.out] = d.checkout; row[C.nights] = nights;
-    row[C.guests] = guests; row[C.total] = '$' + totalUsd; row[C.tour] = d.tour || ''; row[C.tourDate] = d.tourDate || '';
+    row[C.room] = 'Бүтэн байр · ' + planText; row[C.in] = d.checkin; row[C.out] = d.checkout; row[C.nights] = nights;
+    row[C.guests] = kids ? guests + ' + ' + kids + ' хүүхэд' : guests; row[C.total] = '$' + totalUsd; row[C.tour] = d.tour || ''; row[C.tourDate] = d.tourDate || '';
     row[C.note] = d.note || ''; row[C.lang] = d.lang || 'mn'; row[C.code] = code; row[C.email] = d.email || '';
     row[C.transfer] = tr ? tr[0] + (d.flight ? ' — ' + d.flight : '') : ''; row[C.source] = SITE_SOURCE;
     sh.appendRow(row.map(clean_));
@@ -155,7 +160,8 @@ function book_(d) {
       'Нэр: ' + d.name + '\n' +
       'Утас: ' + d.phone + (d.email ? '\nИмэйл: ' + d.email : '') + '\n' +
       'Ирэх: ' + d.checkin + '  Гарах: ' + d.checkout + ' (' + nights + ' шөнө)\n' +
-      'Хүний тоо: ' + guests + '\n' +
+      'Хүний тоо: ' + guests + (kids ? ' насанд хүрэгч + ' + kids + ' хүүхэд' : '') + '\n' +
+      'Үнийн нөхцөл: ' + planText + '\n' +
       'Нийт: $' + totalUsd + (tr ? ' (' + tr[0] + ' $' + tr[1] * TRANSFER_USD + ' орсон)' : '') + '\n' +
       (tr ? 'Тосох/үдэх: ' + tr[0] + (d.flight ? ' — ' + d.flight : '') + '\n' : '') +
       (d.tour ? 'Аялал: ' + d.tour + ' — ' + (d.tourDate || '') + '\n' : '') +
