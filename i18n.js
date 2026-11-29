@@ -244,7 +244,8 @@ window.I18N={
   "{n} night(s) × {p}": "{n} ноч. × {p}",
   "~2 h by car": "~2 ч на машине",
   "≈ 180,000₮ · same price for 1 to 5 guests": "≈ 180 000₮ · одна цена для 1–5 гостей",
-  "✓ Your dates are available.": "✓ Ваши даты свободны."
+  "✓ Your dates are available.": "✓ Ваши даты свободны.",
+  "Get directions": "Проложить маршрут"
  },
  "zh": {
   " + transfer {p}": " + 接送 {p}",
@@ -490,7 +491,8 @@ window.I18N={
   "{n} night(s) × {p}": "{n} 晚 × {p}",
   "~2 h by car": "车程约2小时",
   "≈ 180,000₮ · same price for 1 to 5 guests": "≈ 180,000图格里克 · 1–5人同价",
-  "✓ Your dates are available.": "✓ 您选择的日期可预订。"
+  "✓ Your dates are available.": "✓ 您选择的日期可预订。",
+  "Get directions": "获取路线"
  },
  "ko": {
   " + transfer {p}": " + 픽업·샌딩 {p}",
@@ -736,6 +738,7 @@ window.I18N={
   "{n} night(s) × {p}": "{n}박 × {p}",
   "~2 h by car": "차로 약 2시간",
   "≈ 180,000₮ · same price for 1 to 5 guests": "≈ 180,000₮ · 1~5명 동일 요금",
-  "✓ Your dates are available.": "✓ 선택하신 날짜는 예약 가능합니다."
+  "✓ Your dates are available.": "✓ 선택하신 날짜는 예약 가능합니다.",
+  "Get directions": "길찾기"
  }
 };
