@@ -245,7 +245,12 @@ window.I18N={
   "~2 h by car": "~2 ч на машине",
   "≈ 180,000₮ · same price for 1 to 5 guests": "≈ 180 000₮ · одна цена для 1–5 гостей",
   "✓ Your dates are available.": "✓ Ваши даты свободны.",
-  "Get directions": "Проложить маршрут"
+  "Get directions": "Проложить маршрут",
+  "Adults & children 6+": "Взрослые и дети от 6 лет",
+  "Children under 6 (free, max 2)": "Дети до 6 лет (бесплатно, до 2)",
+  "7+ nights: 15% off · Non-refundable: 10% off · 2 children under 6 stay free": "От 7 ночей: −15% · Невозвратный: −10% · 2 детей до 6 лет бесплатно",
+  "Up to 2 children under 6 stay free. Children 6 and older pay the same as adults. Everyone counts toward the 5-person maximum.": "До 2 детей младше 6 лет проживают бесплатно. Дети от 6 лет оплачиваются как взрослые. Все учитываются в лимите 5 человек.",
+  "children under 6": "детей до 6 лет"
  },
  "zh": {
   " + transfer {p}": " + 接送 {p}",
@@ -492,7 +497,12 @@ window.I18N={
   "~2 h by car": "车程约2小时",
   "≈ 180,000₮ · same price for 1 to 5 guests": "≈ 180,000图格里克 · 1–5人同价",
   "✓ Your dates are available.": "✓ 您选择的日期可预订。",
-  "Get directions": "获取路线"
+  "Get directions": "获取路线",
+  "Adults & children 6+": "成人及6岁以上儿童",
+  "Children under 6 (free, max 2)": "6岁以下儿童（免费，最多2名）",
+  "7+ nights: 15% off · Non-refundable: 10% off · 2 children under 6 stay free": "7晚以上：85折 · 不可退款：9折 · 2名6岁以下儿童免费",
+  "Up to 2 children under 6 stay free. Children 6 and older pay the same as adults. Everyone counts toward the 5-person maximum.": "最多2名6岁以下儿童免费入住。6岁及以上儿童按成人计费。所有人均计入最多5人的限额。",
+  "children under 6": "名6岁以下儿童"
  },
  "ko": {
   " + transfer {p}": " + 픽업·샌딩 {p}",
@@ -739,6 +749,11 @@ window.I18N={
   "~2 h by car": "차로 약 2시간",
   "≈ 180,000₮ · same price for 1 to 5 guests": "≈ 180,000₮ · 1~5명 동일 요금",
   "✓ Your dates are available.": "✓ 선택하신 날짜는 예약 가능합니다.",
-  "Get directions": "길찾기"
+  "Get directions": "길찾기",
+  "Adults & children 6+": "성인 및 6세 이상 어린이",
+  "Children under 6 (free, max 2)": "6세 미만 어린이 (무료, 최대 2명)",
+  "7+ nights: 15% off · Non-refundable: 10% off · 2 children under 6 stay free": "7박 이상: 15% 할인 · 환불 불가: 10% 할인 · 6세 미만 어린이 2명 무료",
+  "Up to 2 children under 6 stay free. Children 6 and older pay the same as adults. Everyone counts toward the 5-person maximum.": "6세 미만 어린이 최대 2명까지 무료입니다. 6세 이상 어린이는 성인과 같은 요금입니다. 모든 인원은 최대 5명에 포함됩니다.",
+  "children under 6": "6세 미만 어린이"
  }
 };

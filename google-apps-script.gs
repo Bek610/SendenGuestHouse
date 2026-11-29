@@ -113,9 +113,9 @@ function book_(d) {
   const guests = Math.min(Math.max(parseInt(d.guests, 10) || 1, 1), 5);
   const nights = Math.round((parseDate_(d.checkout) - parseDate_(d.checkin)) / 864e5);
   const tr = TRANSFERS[d.transfer] || null;
-  const kids = Math.min(Math.max(parseInt(d.kids, 10) || 0, 0), 4);
+  const kids = Math.min(Math.max(parseInt(d.kids, 10) || 0, 0), 2); // 6 хүртэлх насны, 2 хүртэл үнэгүй
   if (guests + kids > 5) return { ok: false, error: 'too many guests' };
-  // 7+ шөнө: 15%; буцаалтгүй: 10% (хамт хэрэглэгдэхгүй). Хүүхэд үнэгүй — үнэ насанд хүрэгчдээр.
+  // 7+ шөнө: 15%; буцаалтгүй: 10% (хамт хэрэглэгдэхгүй). 6 хүртэлх насны 2 хүүхэд үнэгүй — үнэ бусад хүнээр (6+ насны хүүхэд насанд хүрэгчтэй адил).
   const nonref = nights < 7 && d.plan === 'nr';
   const factor = nights >= 7 ? 0.85 : (nonref ? 0.9 : 1);
   const planText = nights >= 7 ? 'Энгийн, 7+ шөнө −15%' : (nonref ? 'Буцаалтгүй −10%' : 'Энгийн');
@@ -134,7 +134,7 @@ function book_(d) {
     const row = new Array(HEADERS.length).fill('');
     row[C.date] = new Date(); row[C.status] = ST.NEW; row[C.name] = d.name; row[C.phone] = "'" + d.phone;
     row[C.room] = 'Бүтэн байр · ' + planText; row[C.in] = d.checkin; row[C.out] = d.checkout; row[C.nights] = nights;
-    row[C.guests] = kids ? guests + ' + ' + kids + ' хүүхэд' : guests; row[C.total] = '$' + totalUsd; row[C.tour] = d.tour || ''; row[C.tourDate] = d.tourDate || '';
+    row[C.guests] = kids ? guests + ' + ' + kids + ' хүүхэд (<6)' : guests; row[C.total] = '$' + totalUsd; row[C.tour] = d.tour || ''; row[C.tourDate] = d.tourDate || '';
     row[C.note] = d.note || ''; row[C.lang] = d.lang || 'mn'; row[C.code] = code; row[C.email] = d.email || '';
     row[C.transfer] = tr ? tr[0] + (d.flight ? ' — ' + d.flight : '') : ''; row[C.source] = SITE_SOURCE;
     sh.appendRow(row.map(clean_));
@@ -160,7 +160,7 @@ function book_(d) {
       'Нэр: ' + d.name + '\n' +
       'Утас: ' + d.phone + (d.email ? '\nИмэйл: ' + d.email : '') + '\n' +
       'Ирэх: ' + d.checkin + '  Гарах: ' + d.checkout + ' (' + nights + ' шөнө)\n' +
-      'Хүний тоо: ' + guests + (kids ? ' насанд хүрэгч + ' + kids + ' хүүхэд' : '') + '\n' +
+      'Хүний тоо: ' + guests + (kids ? ' хүн + ' + kids + ' хүүхэд (6 хүртэлх, үнэгүй)' : '') + '\n' +
       'Үнийн нөхцөл: ' + planText + '\n' +
       'Нийт: $' + totalUsd + (tr ? ' (' + tr[0] + ' $' + tr[1] * TRANSFER_USD + ' орсон)' : '') + '\n' +
       (tr ? 'Тосох/үдэх: ' + tr[0] + (d.flight ? ' — ' + d.flight : '') + '\n' : '') +
