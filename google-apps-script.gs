@@ -32,10 +32,12 @@ const NOTIFY_EMAIL = 'sendenguesthouse@gmail.com';
 const SITE_URL = 'https://sendenguesthouse.com';
 const ADD_TO_CALENDAR = true;          // Захиалга бүрийг Google Calendar-т нэмэх
 
-const PRICE_USD = 50;                  // Нэг шөнө, бүтэн байр
-const PRICE_MNT = 180000;
+// Нэг шөнийн үнэ хүний тоогоор (Booking.com-той ижил)
+const RATES_USD = { 1: 45.59, 2: 45.59, 3: 48.44, 4: 51.29, 5: 56.99 };
+const MNT_PER_USD = 3600;
 const TRANSFER_USD = 30;               // Тосох, үдэх эсвэл хоёулаа — нийт $30 (хоёр талдаа)
-const DEPOSIT_MNT = 180000;            // Монгол зочдын урьдчилгаа (1 шөнө)
+// Монгол зочдын урьдчилгаа = 1 шөнийн үнэ (₮, мянгаар бүхэлчилсэн)
+function depositMnt_(guests) { return Math.round(RATES_USD[guests] * MNT_PER_USD / 1000) * 1000; }
 
 // Монгол зочид урьдчилгаагаа шилжүүлэх данс. Хоосон бол сайт дансны мэдээлэл харуулахгүй.
 const BANK = { name: '', account: '', holder: '' };
@@ -111,7 +113,8 @@ function book_(d) {
   const guests = Math.min(Math.max(parseInt(d.guests, 10) || 1, 1), 5);
   const nights = Math.round((parseDate_(d.checkout) - parseDate_(d.checkin)) / 864e5);
   const tr = TRANSFERS[d.transfer] || null;
-  const totalUsd = nights * PRICE_USD + (tr ? tr[1] * TRANSFER_USD : 0);
+  const totalUsd = Math.round((nights * RATES_USD[guests] + (tr ? tr[1] * TRANSFER_USD : 0)) * 100) / 100;
+  const deposit = depositMnt_(guests);
   const mn = !d.lang || d.lang === 'mn';   // ru/zh/ko/en зочид — гадаад, ирэхдээ төлнө
 
   const lock = LockService.getScriptLock();
@@ -156,13 +159,13 @@ function book_(d) {
       (tr ? 'Тосох/үдэх: ' + tr[0] + (d.flight ? ' — ' + d.flight : '') + '\n' : '') +
       (d.tour ? 'Аялал: ' + d.tour + ' — ' + (d.tourDate || '') + '\n' : '') +
       (d.note ? 'Тэмдэглэл: ' + d.note + '\n' : '') +
-      '\n' + (mn ? 'Монгол зочин — урьдчилгаа ' + DEPOSIT_MNT.toLocaleString('en-US') + '₮ дансаар.'
+      '\n' + (mn ? 'Монгол зочин — урьдчилгаа ' + deposit.toLocaleString('en-US') + '₮ дансаар.'
                  : 'Гадаад зочин — ирэхдээ бэлнээр төлнө. Баталгаажуулахаа мартуузай.') +
       '\n\nАдмин: ' + SITE_URL + '/admin\nSheet: ' + SpreadsheetApp.getActiveSpreadsheet().getUrl()
   });
 
   const res = { ok: true, code: code, totalUsd: totalUsd, nights: nights };
-  if (mn && BANK.account) res.bank = { name: BANK.name, account: BANK.account, holder: BANK.holder, amount: DEPOSIT_MNT };
+  if (mn && BANK.account) res.bank = { name: BANK.name, account: BANK.account, holder: BANK.holder, amount: deposit };
   return res;
 }
 
@@ -179,12 +182,13 @@ function claim_(d) {
   const f = findByCode_(sh, code);
   if (!f || digits_(f.row[C.phone]).slice(-8) !== digits_(d.phone).slice(-8)) return { ok: false, error: 'not found' };
   if (f.row[C.status] === ST.NEW) {
+    const dep = depositMnt_(Math.min(Math.max(parseInt(f.row[C.guests], 10) || 1, 1), 5));
     sh.getRange(f.index, C.status + 1).setValue(ST.CHECK);
     MailApp.sendEmail({
       to: NOTIFY_EMAIL,
-      subject: '[Төлбөр шалгах] ' + code + ' — ' + f.row[C.name] + ' — ' + DEPOSIT_MNT.toLocaleString('en-US') + '₮',
+      subject: '[Төлбөр шалгах] ' + code + ' — ' + f.row[C.name] + ' — ' + dep.toLocaleString('en-US') + '₮',
       body: f.row[C.name] + ' (' + f.row[C.phone] + ') "' + code + '" гүйлгээний утгатай ' +
-        DEPOSIT_MNT.toLocaleString('en-US') + '₮ шилжүүлсэн гэж мэдэгдлээ.\n' +
+        dep.toLocaleString('en-US') + '₮ шилжүүлсэн гэж мэдэгдлээ.\n' +
         'Ирэх: ' + ymd_(f.row[C.in]) + '  Гарах: ' + ymd_(f.row[C.out]) + '\n\n' +
         'Дансаа шалгаад админ хуудсанд "Төлбөр орсон" дарна уу:\n' + SITE_URL + '/admin'
     });
@@ -211,7 +215,7 @@ function adminList_(d) {
       source: String(r[C.source] || SITE_SOURCE), paid: r[C.paid] ? ymd_(r[C.paid]) : ''
     }))
     .sort((a, b) => a.checkin < b.checkin ? -1 : 1);
-  return { ok: true, items: items, depositMnt: DEPOSIT_MNT, ical: ScriptApp.getService().getUrl() + '?action=ical' };
+  return { ok: true, items: items, ical: ScriptApp.getService().getUrl() + '?action=ical' };
 }
 
 function adminSet_(d) {

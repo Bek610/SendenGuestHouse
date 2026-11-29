@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Senden Guest House · Zuunmod</title>
-<meta name="description" content="Senden Guest House – Зуунмод, Төв аймаг. 5 хүртэлх хүнд бүтэн байр шөнөдөө $50. Тосох, үдэх үйлчилгээ (хоёр талдаа $30), англи хэлтэй хөтөчтэй аялал. Whole apartment for up to 5 guests in Zuunmod near Ulaanbaatar, $50/night.">
+<meta name="description" content="Senden Guest House – Зуунмод, Төв аймаг. 5 хүртэлх хүнд бүтэн байр шөнөдөө $45.59-өөс. Тосох, үдэх үйлчилгээ (хоёр талдаа $30), англи хэлтэй хөтөчтэй аялал. Whole apartment for up to 5 guests in Zuunmod near Ulaanbaatar, from $45.59/night.">
 <meta property="og:title" content="Senden Guest House · Zuunmod">
-<meta property="og:description" content="Богд хан уулын өвөрт, 5 хүртэлх хүнд бүтэн байр $50/шөнө. Утас: 9901 2835">
+<meta property="og:description" content="Богд хан уулын өвөрт, 5 хүртэлх хүнд бүтэн байр $45.59/шөнө-өөс. Утас: 9901 2835">
 <meta property="og:image" content="https://sendenguesthouse.com/og-image.jpg">
 <meta property="og:url" content="https://sendenguesthouse.com/">
 <link rel="canonical" href="https://sendenguesthouse.com/">
@@ -244,6 +244,7 @@ input,select,textarea{width:100%;padding:11px 13px;border:1px solid var(--line);
 .avail .chips span{border:1px solid var(--line);border-radius:999px;padding:2px 10px}
 .done{grid-column:1/-1;background:var(--surface);border:1.5px solid var(--green);border-radius:14px;padding:16px;display:grid;gap:10px}
 .done pre{margin:0;white-space:pre-wrap;font:inherit;font-size:.9rem;color:var(--muted)}
+.rates{width:100%;border-collapse:collapse;margin:4px 0 14px;font-size:.92rem}.rates td{padding:5px 0;border-bottom:1px solid rgba(255,255,255,.18)}.rates td:nth-child(2){font-weight:800;text-align:right;white-space:nowrap}.rates td:nth-child(3){text-align:right;opacity:.75;white-space:nowrap;padding-left:10px}
 .paybox{display:grid;gap:10px;border-top:1px dashed var(--line);padding-top:12px}
 .paybox dl{margin:0;display:grid;gap:0}
 .paybox dl div{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px solid var(--line)}
@@ -336,7 +337,7 @@ footer .credits a{color:inherit}
     </div>
     <div class="strip">
       <div><b>5</b><span class="t" data-en="guests max, whole home">хүн хүртэл, бүтэн байр</span></div>
-      <div><b>$50</b><span class="t" data-en="per night, any group size">шөнөдөө, хүний тооноос үл хамаарна</span></div>
+      <div><b>$45.59</b><span class="t" data-en="from $45.59 per night, whole home">шөнөдөө $45.59-өөс, бүтэн байр</span></div>
       <div><b>$30</b><span class="t" data-en="Airport pick-up & drop-off, round trip">Нисэх буудлаас тосох, үдэх, хоёр талдаа</span></div>
       <div><b>🛡</b><span class="t" data-en="Safe, near the police station">Цагдаагийн газартай ойр, аюулгүй</span></div>
     </div>
@@ -372,8 +373,14 @@ footer .credits a{color:inherit}
     </div>
     <aside class="price">
       <div class="eyebrow" style="color:inherit;opacity:.8"><span class="t" data-en="Whole home">Бүтэн байр</span></div>
-      <div class="amt">$50 <small class="t" data-en="/ night">/ шөнө</small></div>
-      <div class="mnt t" data-en="≈ 180,000₮ · same price for 1 to 5 guests">≈ 180,000₮ · 1-ээс 5 хүн хүртэл ижил үнэ</div>
+      <div class="amt"><small class="t" data-en="from">Доод үнэ</small> $45.59 <small class="t" data-en="/ night">/ шөнө</small></div>
+      <div class="mnt t" data-en="Price depends on the number of guests">Үнэ хүний тооноос хамаарна</div>
+      <table class="rates"><tbody>
+        <tr><td class="t" data-en="1–2 guests">1–2 хүн</td><td>$45.59</td><td>≈ 164,000₮</td></tr>
+        <tr><td class="t" data-en="3 guests">3 хүн</td><td>$48.44</td><td>≈ 174,000₮</td></tr>
+        <tr><td class="t" data-en="4 guests">4 хүн</td><td>$51.29</td><td>≈ 185,000₮</td></tr>
+        <tr><td class="t" data-en="5 guests">5 хүн</td><td>$56.99</td><td>≈ 205,000₮</td></tr>
+      </tbody></table>
       <ul>
         <li class="t" data-en="Up to 5 guests">5 хүн хүртэл</li>
         <li class="t" data-en="2 bedrooms, living room, kitchen">2 унтлагын өрөө, зочны өрөө, гал тогоо</li>
@@ -531,7 +538,8 @@ footer .credits a{color:inherit}
         <div class="rgrid">
           <ul>
             <li class="t" data-en="Free cancellation up to 5 days before arrival: any deposit is refunded in full.">Ирэхээс 5 хоногийн өмнө хүртэл үнэгүй цуцлах боломжтой бөгөөд урьдчилгааг бүрэн буцаан олгоно.</li>
-            <li class="t" data-en="Cancelling within 5 days, or not arriving: the one-night deposit ($50) is not refunded. Bookings made on Booking.com or Trip.com follow the same policy there.">Ирэхээс 5 хоног хүрэхгүй хугацааны өмнө цуцалсан эсвэл ирээгүй тохиолдолд нэг шөнийн урьдчилгаа ($50) буцаагдахгүй. Booking.com, Trip.com-оор хийсэн захиалгад ч ижил нөхцөл үйлчилнэ.</li>
+            <li class="t" data-en="Cancelling within 5 days, or not arriving: the one-night deposit is not refunded. Bookings made on Booking.com or Trip.com follow the same policy there.">Ирэхээс 5 хоног хүрэхгүй хугацааны өмнө цуцалсан эсвэл ирээгүй тохиолдолд нэг шөнийн урьдчилгаа буцаагдахгүй. Booking.com, Trip.com-оор хийсэн захиалгад ч ижил нөхцөл үйлчилнэ.</li>
+            <li class="t" data-en="Changed your mind? Cancelling within 24 hours of booking is always free.">Захиалга өгснөөс хойш 24 цагийн дотор цуцлах нь ямагт үнэгүй.</li>
             <li class="t" data-en="Leaving early: unused nights after the first are refunded.">Эрт гарвал эхний шөнөөс бусад ашиглаагүй шөнийн төлбөрийг буцаана.</li>
           </ul>
           <ul>
@@ -598,7 +606,7 @@ footer .credits a{color:inherit}
       </div>
       <div class="f full"><label for="f-note" class="t" data-en="Anything else?">Нэмэлт хүсэлт</label><textarea id="f-note" rows="2"></textarea></div>
       <input type="text" id="f-company" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px">
-      <div class="total"><span id="tot-label"></span><b id="tot">$50</b></div>
+      <div class="total"><span id="tot-label"></span><b id="tot">$45.59</b></div>
       <p class="t" style="grid-column:1/-1;margin:0;font-size:.85rem;color:var(--muted)" data-en="By booking you agree to our alcohol-free, smoke-free house rules and the cancellation policy.">Захиалга өгснөөр архи, тамхигүй байрны дүрэм болон цуцлалтын нөхцөлийг зөвшөөрсөнд тооцно.</p>
       <div class="err" id="err" hidden></div>
       <button class="btn t" type="submit" id="sendBtn" data-en="Send booking request">Захиалга илгээх</button>
@@ -640,7 +648,12 @@ footer .credits a{color:inherit}
 <script>
 // Google Apps Script вэб апп-ын URL. Хоосон бол захиалгыг хуулж илгээх горимоор ажиллана.
 const BOOKING_URL="https://script.google.com/macros/s/AKfycbxHxvSDqSDjPcN2o7Zcdz3CqqFRr75ZC1I3EhUKZdZvzUN2H3Ba3wirce4nAGY-o37r/exec";
-const PRICE_USD=50, PRICE_MNT=180000;
+// Нэг шөнийн үнэ хүний тоогоор (Booking.com-той ижил). ₮ ≈ $ × 3600
+const RATES={1:45.59,2:45.59,3:48.44,4:51.29,5:56.99}, MNT_PER_USD=3600;
+const gN=()=>Math.min(Math.max(+$("f-guests").value||1,1),5);
+const rate=()=>RATES[gN()];
+const usd=x=>"$"+(Math.round(x*100)/100).toFixed(2).replace(/\.00$/,"");
+const mnt=x=>(Math.round(x*MNT_PER_USD/1000)*1000).toLocaleString("en-US");
 // Booking.com, Trip.com дээрх хуудасны линк. Хоосон бол товч харагдахгүй.
 const OTA=[{name:"Booking.com",url:""},{name:"Trip.com",url:""}];
 const TOURS=[
@@ -736,12 +749,13 @@ function showAvail(){
 function loadBooked(){if(!BOOKING_URL)return;fetch(BOOKING_URL+"?action=booked").then(r=>r.json()).then(j=>{if(j.ok&&Array.isArray(j.booked)){BOOKED=j.booked;showAvail()}}).catch(()=>{})}
 function total(){
   const n=Math.max(nights(),0),t=trips(),tr=t?T(" + тосох/үдэх {p}"," + transfer {p}",{p:"$"+t*TRANSFER_USD}):"";
-  $("tot").textContent="$"+(n*PRICE_USD+t*TRANSFER_USD);
-  $("tot-label").textContent=n>0?T("{n} шөнө × {p} (≈ {m}₮)","{n} night(s) × {p}",{n,p:"$"+PRICE_USD,m:(n*PRICE_MNT).toLocaleString("en-US")})+tr:T("Өдрөө сонгоно уу","Choose your dates");
+  $("tot").textContent=usd(n*rate()+t*TRANSFER_USD);
+  $("tot-label").textContent=n>0?T("{n} шөнө × {p} (≈ {m}₮)","{n} night(s) × {p}",{n,p:usd(rate()),m:mnt(n*rate())})+tr:T("Өдрөө сонгоно уу","Choose your dates");
 }
 ["f-in","f-out"].forEach(id=>$(id).addEventListener("change",()=>{total();showAvail()}));
 $("f-pick").addEventListener("change",e=>{$("pickbox").hidden=!e.target.checked;total()});
 $("f-pickfrom").addEventListener("change",total);
+$("f-guests").addEventListener("change",total);
 $("f-tour-on").addEventListener("change",e=>{$("tourbox").hidden=!e.target.checked;if(e.target.checked&&!$("f-tour-date").value)$("f-tour-date").value=$("f-in").value});
 document.querySelectorAll(".lang button").forEach(b=>b.onclick=()=>setLang(b.dataset.l));
 
@@ -767,7 +781,7 @@ $("bookForm").addEventListener("submit",e=>{
     v("f-email")&&`Email: ${v("f-email")}`,
     `${T("Ирэх","Check-in")}: ${v("f-in")} · ${T("Гарах","Check-out")}: ${v("f-out")} (${n} ${T("шөнө","nights")})`,
     `${T("Хүний тоо","Guests")}: ${v("f-guests")}`,
-    `${T("Нийт","Total")}: $${n*PRICE_USD+trips()*TRANSFER_USD}`,
+    `${T("Нийт","Total")}: ${usd(n*rate()+trips()*TRANSFER_USD)}`,
     pick&&`${T("Тосох/үдэх","Transfer")}: ${N(pick)} ${v("f-flight")}`,
     tourOn&&`${T("Аялал","Tour")}: ${N(tour)}, ${v("f-tour-date")}`,
     v("f-note")&&`${T("Тэмдэглэл","Notes")}: ${v("f-note")}`
@@ -776,7 +790,7 @@ $("bookForm").addEventListener("submit",e=>{
   const showCopy=()=>{$("doneHead").textContent=T("Илгээж чадсангүй. Доорх мэдээллийг хуулж +976 9901 2835 дугаар руу илгээнэ үү.","Couldn't send. Copy this and send it to +976 9901 2835 or sendenguesthouse@gmail.com.");$("copyBtn").hidden=false;$("done").hidden=false};
   if(!BOOKING_URL||v("f-company")){showCopy();return}
   const btn=$("sendBtn");btn.disabled=true;
-  const data={action:"book",name:v("f-name"),phone:v("f-phone"),email:v("f-email"),room:"Бүтэн байр",checkin:v("f-in"),checkout:v("f-out"),nights:n,guests:v("f-guests"),total:"$"+(n*PRICE_USD+trips()*TRANSFER_USD),transfer:pick?pick.id:"",flight:pick?v("f-flight"):"",tour:tourOn?tour.mn:"",tourDate:tourOn?v("f-tour-date"):"",note:extra,lang};
+  const data={action:"book",name:v("f-name"),phone:v("f-phone"),email:v("f-email"),room:"Бүтэн байр",checkin:v("f-in"),checkout:v("f-out"),nights:n,guests:v("f-guests"),total:usd(n*rate()+trips()*TRANSFER_USD),transfer:pick?pick.id:"",flight:pick?v("f-flight"):"",tour:tourOn?tour.mn:"",tourDate:tourOn?v("f-tour-date"):"",note:extra,lang};
   fetch(BOOKING_URL,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(data)})
     .then(r=>r.json()).then(j=>{
       if(j.error==="dates_taken"){$("err").textContent=T("Уучлаарай, яг одоо өөр хүн эдгээр өдрийг захиаллаа. Өөр өдөр сонгоно уу.","Sorry, someone just booked these dates. Please choose other dates.");$("err").hidden=false;loadBooked();return}
