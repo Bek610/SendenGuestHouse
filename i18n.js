@@ -2,6 +2,7 @@
 window.I18N={
  "ru": {
   " + transfer {p}": " + трансфер {p}",
+  " · 7+ nights: −15%": " · 7+ ночей: −15%",
   "/ night": "/ ночь",
   "13th Century Park: herder, craftsmen, shaman camps and the khan's palace": "Парк «XIII век»: стоянки скотоводов, ремесленников и шаманов, дворец хана",
   "1–2 guests": "1–2 гостя",
@@ -12,6 +13,7 @@ window.I18N={
   "4 guests": "4 гостя",
   "5 guests": "5 гостей",
   "5–6 hours round trip. Ulaanbaatar is visible from the top.": "5–6 часов туда и обратно. С вершины виден Улан-Батор.",
+  "7+ nights: 15% off · Children stay free": "7+ ночей: скидка 15% · Дети живут бесплатно",
   "A clean, quiet home for families. No alcohol and no smoking anywhere in the apartment.": "Чистое, тихое жильё для семей. В квартире нельзя употреблять алкоголь и курить.",
   "A privacy curtain on every bed": "У каждой кровати своя шторка",
   "A private, newly renovated apartment for up to 5 guests. Fresh mountain air, a safe neighbourhood next to the police station, and pick-up from the airport or Ulaanbaatar.": "Отдельная, недавно отремонтированная квартира до 5 гостей. Свежий горный воздух, безопасный район рядом с полицией и трансфер из аэропорта или Улан-Батора.",
@@ -230,6 +232,7 @@ window.I18N={
  },
  "zh": {
   " + transfer {p}": " + 接送 {p}",
+  " · 7+ nights: −15%": " · 7晚以上：−15%",
   "/ night": "/ 晚",
   "13th Century Park: herder, craftsmen, shaman camps and the khan's palace": "十三世纪主题公园：牧民、工匠和萨满营地，以及可汗宫殿",
   "1–2 guests": "1–2人",
@@ -240,6 +243,7 @@ window.I18N={
   "4 guests": "4人",
   "5 guests": "5人",
   "5–6 hours round trip. Ulaanbaatar is visible from the top.": "往返5–6小时，山顶可眺望乌兰巴托。",
+  "7+ nights: 15% off · Children stay free": "入住7晚及以上享85折 · 儿童免费入住",
   "A clean, quiet home for families. No alcohol and no smoking anywhere in the apartment.": "干净安静、适合家庭的住所。公寓内全面禁酒禁烟。",
   "A privacy curtain on every bed": "每张床都配有遮光帘",
   "A private, newly renovated apartment for up to 5 guests. Fresh mountain air, a safe neighbourhood next to the police station, and pick-up from the airport or Ulaanbaatar.": "可入住5人的独立公寓，新近装修。山间空气清新，紧邻警察局，安全安心，并提供机场或乌兰巴托接送。",
@@ -458,6 +462,7 @@ window.I18N={
  },
  "ko": {
   " + transfer {p}": " + 픽업·샌딩 {p}",
+  " · 7+ nights: −15%": " · 7박 이상: −15%",
   "/ night": "/ 박",
   "13th Century Park: herder, craftsmen, shaman camps and the khan's palace": "13세기 테마파크: 유목민·장인·무속인 마을과 칸의 궁전",
   "1–2 guests": "1–2명",
@@ -468,6 +473,7 @@ window.I18N={
   "4 guests": "4명",
   "5 guests": "5명",
   "5–6 hours round trip. Ulaanbaatar is visible from the top.": "왕복 5–6시간. 정상에서 울란바토르가 보입니다.",
+  "7+ nights: 15% off · Children stay free": "7박 이상 15% 할인 · 아동 무료 숙박",
   "A clean, quiet home for families. No alcohol and no smoking anywhere in the apartment.": "가족을 위한 깨끗하고 조용한 숙소입니다. 숙소 안에서는 음주와 흡연이 금지됩니다.",
   "A privacy curtain on every bed": "침대마다 가림막 커튼",
   "A private, newly renovated apartment for up to 5 guests. Fresh mountain air, a safe neighbourhood next to the police station, and pick-up from the airport or Ulaanbaatar.": "최대 5명이 머무는 새로 리모델링한 독채 아파트. 맑은 산 공기, 경찰서 옆 안전한 동네, 공항·울란바토르 픽업 서비스까지.",

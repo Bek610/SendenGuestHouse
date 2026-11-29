@@ -381,6 +381,7 @@ footer .credits a{color:inherit}
         <tr><td class="t" data-en="4 guests">4 хүн</td><td>$51.29</td><td>≈ 185,000₮</td></tr>
         <tr><td class="t" data-en="5 guests">5 хүн</td><td>$56.99</td><td>≈ 205,000₮</td></tr>
       </tbody></table>
+      <div class="mnt t" data-en="7+ nights: 15% off · Children stay free">7-оос дээш шөнө: 15% хөнгөлөлт · Хүүхэд үнэгүй</div>
       <ul>
         <li class="t" data-en="Up to 5 guests">5 хүн хүртэл</li>
         <li class="t" data-en="2 bedrooms, living room, kitchen">2 унтлагын өрөө, зочны өрөө, гал тогоо</li>
@@ -652,6 +653,8 @@ const BOOKING_URL="https://script.google.com/macros/s/AKfycbxHxvSDqSDjPcN2o7Zcdz
 const RATES={1:45.59,2:45.59,3:48.44,4:51.29,5:56.99}, MNT_PER_USD=3600;
 const gN=()=>Math.min(Math.max(+$("f-guests").value||1,1),5);
 const rate=()=>RATES[gN()];
+const WEEKLY=0.15;   // 7+ шөнө: 15% хөнгөлөлт (Booking.com-той ижил)
+const stayUsd=n=>n*rate()*(n>=7?1-WEEKLY:1);
 const usd=x=>"$"+(Math.round(x*100)/100).toFixed(2).replace(/\.00$/,"");
 const mnt=x=>(Math.round(x*MNT_PER_USD/1000)*1000).toLocaleString("en-US");
 // Booking.com, Trip.com дээрх хуудасны линк. Хоосон бол товч харагдахгүй.
@@ -749,8 +752,8 @@ function showAvail(){
 function loadBooked(){if(!BOOKING_URL)return;fetch(BOOKING_URL+"?action=booked").then(r=>r.json()).then(j=>{if(j.ok&&Array.isArray(j.booked)){BOOKED=j.booked;showAvail()}}).catch(()=>{})}
 function total(){
   const n=Math.max(nights(),0),t=trips(),tr=t?T(" + тосох/үдэх {p}"," + transfer {p}",{p:"$"+t*TRANSFER_USD}):"";
-  $("tot").textContent=usd(n*rate()+t*TRANSFER_USD);
-  $("tot-label").textContent=n>0?T("{n} шөнө × {p} (≈ {m}₮)","{n} night(s) × {p}",{n,p:usd(rate()),m:mnt(n*rate())})+tr:T("Өдрөө сонгоно уу","Choose your dates");
+  $("tot").textContent=usd(stayUsd(n)+t*TRANSFER_USD);
+  $("tot-label").textContent=n>0?T("{n} шөнө × {p} (≈ {m}₮)","{n} night(s) × {p}",{n,p:usd(rate()),m:mnt(stayUsd(n))})+(n>=7?T(" · 7+ шөнө: −15%"," · 7+ nights: −15%"):"")+tr:T("Өдрөө сонгоно уу","Choose your dates");
 }
 ["f-in","f-out"].forEach(id=>$(id).addEventListener("change",()=>{total();showAvail()}));
 $("f-pick").addEventListener("change",e=>{$("pickbox").hidden=!e.target.checked;total()});
@@ -781,7 +784,7 @@ $("bookForm").addEventListener("submit",e=>{
     v("f-email")&&`Email: ${v("f-email")}`,
     `${T("Ирэх","Check-in")}: ${v("f-in")} · ${T("Гарах","Check-out")}: ${v("f-out")} (${n} ${T("шөнө","nights")})`,
     `${T("Хүний тоо","Guests")}: ${v("f-guests")}`,
-    `${T("Нийт","Total")}: ${usd(n*rate()+trips()*TRANSFER_USD)}`,
+    `${T("Нийт","Total")}: ${usd(stayUsd(n)+trips()*TRANSFER_USD)}`,
     pick&&`${T("Тосох/үдэх","Transfer")}: ${N(pick)} ${v("f-flight")}`,
     tourOn&&`${T("Аялал","Tour")}: ${N(tour)}, ${v("f-tour-date")}`,
     v("f-note")&&`${T("Тэмдэглэл","Notes")}: ${v("f-note")}`
@@ -790,7 +793,7 @@ $("bookForm").addEventListener("submit",e=>{
   const showCopy=()=>{$("doneHead").textContent=T("Илгээж чадсангүй. Доорх мэдээллийг хуулж +976 9901 2835 дугаар руу илгээнэ үү.","Couldn't send. Copy this and send it to +976 9901 2835 or sendenguesthouse@gmail.com.");$("copyBtn").hidden=false;$("done").hidden=false};
   if(!BOOKING_URL||v("f-company")){showCopy();return}
   const btn=$("sendBtn");btn.disabled=true;
-  const data={action:"book",name:v("f-name"),phone:v("f-phone"),email:v("f-email"),room:"Бүтэн байр",checkin:v("f-in"),checkout:v("f-out"),nights:n,guests:v("f-guests"),total:usd(n*rate()+trips()*TRANSFER_USD),transfer:pick?pick.id:"",flight:pick?v("f-flight"):"",tour:tourOn?tour.mn:"",tourDate:tourOn?v("f-tour-date"):"",note:extra,lang};
+  const data={action:"book",name:v("f-name"),phone:v("f-phone"),email:v("f-email"),room:"Бүтэн байр",checkin:v("f-in"),checkout:v("f-out"),nights:n,guests:v("f-guests"),total:usd(stayUsd(n)+trips()*TRANSFER_USD),transfer:pick?pick.id:"",flight:pick?v("f-flight"):"",tour:tourOn?tour.mn:"",tourDate:tourOn?v("f-tour-date"):"",note:extra,lang};
   fetch(BOOKING_URL,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(data)})
     .then(r=>r.json()).then(j=>{
       if(j.error==="dates_taken"){$("err").textContent=T("Уучлаарай, яг одоо өөр хүн эдгээр өдрийг захиаллаа. Өөр өдөр сонгоно уу.","Sorry, someone just booked these dates. Please choose other dates.");$("err").hidden=false;loadBooked();return}

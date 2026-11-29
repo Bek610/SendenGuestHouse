@@ -113,7 +113,8 @@ function book_(d) {
   const guests = Math.min(Math.max(parseInt(d.guests, 10) || 1, 1), 5);
   const nights = Math.round((parseDate_(d.checkout) - parseDate_(d.checkin)) / 864e5);
   const tr = TRANSFERS[d.transfer] || null;
-  const totalUsd = Math.round((nights * RATES_USD[guests] + (tr ? tr[1] * TRANSFER_USD : 0)) * 100) / 100;
+  const weekly = nights >= 7 ? 0.85 : 1;   // 7+ шөнө: 15% хөнгөлөлт
+  const totalUsd = Math.round((nights * RATES_USD[guests] * weekly + (tr ? tr[1] * TRANSFER_USD : 0)) * 100) / 100;
   const deposit = depositMnt_(guests);
   const mn = !d.lang || d.lang === 'mn';   // ru/zh/ko/en зочид — гадаад, ирэхдээ төлнө
 
