@@ -317,6 +317,11 @@ html,body{overflow-x:clip}
 form{background:var(--bg);border:1px solid var(--line);border-radius:20px;padding:24px;display:grid;gap:14px;grid-template-columns:1fr 1fr}
 .f{display:grid;gap:5px;min-width:0}
 .f.full{grid-column:1/-1}
+.abnb{grid-column:1/-1;display:grid;gap:8px;padding:16px;border-radius:14px;border:1.5px solid #e0484d;background:color-mix(in srgb,#e0484d 7%,transparent)}
+.abnb b{font-size:1.05rem}.abnb p{margin:0;font-size:.9rem;opacity:.85}
+.abnb a{justify-self:start;display:inline-flex;align-items:center;gap:8px;background:#e0484d;color:#fff;font-weight:800;text-decoration:none;border-radius:999px;padding:12px 22px}
+.abnb a:hover{filter:brightness(1.07)}
+.abnb small{font-size:.85rem;opacity:.8}
 label{font-size:.84rem;font-weight:800}
 input,select,textarea{width:100%;padding:11px 13px;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--fg);font:inherit}
 .check{grid-column:1/-1;display:flex;gap:10px;align-items:center;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-weight:700;font-size:.92rem}
@@ -683,6 +688,12 @@ footer .credits a{color:inherit}
     </div>
 
     <form id="bookForm" novalidate>
+      <div class="abnb" id="abnbBox" hidden>
+        <b class="t" data-en="International guests: book instantly on Airbnb">Гадаад зочид: Airbnb-ээр шууд захиална уу</b>
+        <p class="t" data-en="Pay securely by card, get instant confirmation and Airbnb's guest support. Same apartment, same host.">Картаар аюулгүй төлж, шууд баталгаажуулалт авна. Ижил байр, ижил эзэн.</p>
+        <a id="abnbLink" href="https://www.airbnb.com/rooms/1830049008297952618" target="_blank" rel="noopener"><span class="t" data-en="Book on Airbnb">Airbnb-ээр захиалах</span> →</a>
+        <small class="t" data-en="Or send a request below and pay in cash on arrival.">Эсвэл доорх хүсэлтийг илгээж, ирэхдээ бэлнээр төлж болно.</small>
+      </div>
       <div class="f"><label for="f-in" class="t" data-en="Check-in">Ирэх өдөр</label><input type="date" id="f-in" required></div>
       <div class="f"><label for="f-out" class="t" data-en="Check-out">Гарах өдөр</label><input type="date" id="f-out" required></div>
       <div class="avail" id="avail" hidden aria-live="polite"></div>
@@ -761,6 +772,9 @@ const stayUsd=n=>n*rate()*(1-disc(n));
 const usd=x=>"$"+(Math.round(x*100)/100).toFixed(2).replace(/\.00$/,"");
 const mnt=x=>(Math.round(x*MNT_PER_USD/1000)*1000).toLocaleString("en-US");
 // Booking.com, Trip.com дээрх хуудасны линк. Хоосон бол товч харагдахгүй.
+const AIRBNB_ROOM="https://www.airbnb.com/rooms/1830049008297952618";
+// Гадаад хэлээр үзэж буй зочдод Airbnb-ийн товч (сонгосон өдөр, хүний тоогоор)
+function abnbUpdate(){const box=$("abnbBox");if(!box)return;box.hidden=lang==="mn";const u=new URL(AIRBNB_ROOM);const a=$("f-in").value,b=$("f-out").value;if(a&&b&&a<b){u.searchParams.set("check_in",a);u.searchParams.set("check_out",b)}u.searchParams.set("adults",$("f-guests").value);const k=+$("f-kids").value||0;if(k)u.searchParams.set("children",k);$("abnbLink").href=u.toString()}
 const OTA=[{name:"Airbnb",url:"https://www.airbnb.com/rooms/1830049008297952618"},{name:"Booking.com",url:"https://www.booking.com/searchresults.html?dest_id=17762343&dest_type=hotel"},{name:"Trip.com",url:"https://www.trip.com/hotels/detail/?hotelId=136789622"}];
 const TOURS=[
   {id:"manz",mn:"Манзушир хийд, шилмүүст ой",en:"Manzushir Monastery & coniferous forest",dmn:"Хийдийн туурь, музейг үзэж, ойгоор алхана.",den:"Monastery ruins, museum and a forest walk.",dur:["Хагас өдөр","Half day"]},
@@ -853,7 +867,7 @@ function showAvail(){
   el.hidden=false;
 }
 function loadBooked(){if(!BOOKING_URL)return;fetch(BOOKING_URL+"?action=booked").then(r=>r.json()).then(j=>{if(j.ok&&Array.isArray(j.booked)){BOOKED=j.booked;showAvail()}}).catch(()=>{})}
-function total(){
+function total(){abnbUpdate();
   
   const n=Math.max(nights(),0),t=trips(),tr=t?T(" + тосох/үдэх {p}"," + transfer {p}",{p:"$"+t*TRANSFER_USD}):"";
   $("tot").textContent=usd(stayUsd(n)+t*TRANSFER_USD);
@@ -863,6 +877,7 @@ function total(){
 $("f-pick").addEventListener("change",e=>{$("pickbox").hidden=!e.target.checked;total()});
 $("f-pickfrom").addEventListener("change",total);
 $("f-guests").addEventListener("change",total);
+$("f-kids").addEventListener("change",total);
 document.querySelectorAll('input[name="plan"]').forEach(r=>r.addEventListener("change",total));
 $("f-tour-on").addEventListener("change",e=>{$("tourbox").hidden=!e.target.checked;if(e.target.checked&&!$("f-tour-date").value)$("f-tour-date").value=$("f-in").value});
 document.querySelectorAll(".lang button").forEach(b=>b.onclick=()=>setLang(b.dataset.l));
