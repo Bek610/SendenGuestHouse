@@ -33,7 +33,7 @@ const SITE_URL = 'https://sendenguesthouse.com';
 const ADD_TO_CALENDAR = true;          // Захиалга бүрийг Google Calendar-т нэмэх
 
 // Нэг шөнийн үнэ хүний тоогоор (Booking.com-той ижил)
-const RATES_USD = { 1: 45.59, 2: 45.59, 3: 48.44, 4: 51.29, 5: 56.99 };
+const RATES_USD = { 1: 50, 2: 50, 3: 53.13, 4: 56.25, 5: 62.5 };
 const MNT_PER_USD = 3600;
 const TRANSFER_USD = 30;               // Тосох, үдэх эсвэл хоёулаа — нийт $30 (хоёр талдаа)
 // Монгол зочдын урьдчилгаа = 1 шөнийн үнэ (₮, мянгаар бүхэлчилсэн)
