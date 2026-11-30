@@ -20,7 +20,6 @@ window.I18N={
   "A privacy curtain on every bed": "У каждой кровати своя шторка",
   "A private, newly renovated apartment for up to 5 guests. Fresh mountain air, a safe neighbourhood next to the police station, and pick-up from the airport or Ulaanbaatar.": "Отдельная, недавно отремонтированная квартира до 5 гостей. Свежий горный воздух, безопасный район рядом с полицией и трансфер из аэропорта или Улан-Батора.",
   "A short drive from the new international airport, ideal before or after a flight.": "Недалеко от нового международного аэропорта — удобно перед вылетом или после прилёта.",
-  "A whole private floor, just for you": "Целый этаж — только для вас",
   "About 3 hours up to Tsetsee Gün peak, 2,256 m.": "Около 3 часов до пика Цэцээ-Гун (2256 м).",
   "About 5 km from Zuunmod. We can drop you off.": "Около 5 км от Зуунмода. Можем подвезти.",
   "Adults": "Взрослые",
@@ -250,7 +249,8 @@ window.I18N={
   "Children 6 and under (free, max 2)": "Дети до 6 лет включительно (бесплатно, до 2)",
   "7+ nights: 15% off · Non-refundable: 10% off · 2 children 6 and under stay free": "От 7 ночей: −15% · Невозвратный: −10% · 2 детей до 6 лет включительно бесплатно",
   "Up to 2 children aged 6 and under stay free. Children 7 and older pay the same as adults. Everyone counts toward the 5-person maximum.": "До 2 детей в возрасте до 6 лет включительно проживают бесплатно. Дети от 7 лет оплачиваются как взрослые. Все учитываются в лимите 5 человек.",
-  "children 6 and under": "детей до 6 лет"
+  "children 6 and under": "детей до 6 лет",
+  "The whole 3rd-floor apartment, just for you": "Вся квартира на 3-м этаже — только для вас"
  },
  "zh": {
   " + transfer {p}": " + 接送 {p}",
@@ -272,7 +272,6 @@ window.I18N={
   "A privacy curtain on every bed": "每张床都配有遮光帘",
   "A private, newly renovated apartment for up to 5 guests. Fresh mountain air, a safe neighbourhood next to the police station, and pick-up from the airport or Ulaanbaatar.": "可入住5人的独立公寓，新近装修。山间空气清新，紧邻警察局，安全安心，并提供机场或乌兰巴托接送。",
   "A short drive from the new international airport, ideal before or after a flight.": "距新国际机场车程很近，航班前后入住都很方便。",
-  "A whole private floor, just for you": "整层独享，只属于您",
   "About 3 hours up to Tsetsee Gün peak, 2,256 m.": "约3小时登上策策贡峰（海拔2,256米）。",
   "About 5 km from Zuunmod. We can drop you off.": "距宗莫德约5公里，可送您前往。",
   "Adults": "成人",
@@ -502,7 +501,8 @@ window.I18N={
   "Children 6 and under (free, max 2)": "6岁及以下儿童（免费，最多2名）",
   "7+ nights: 15% off · Non-refundable: 10% off · 2 children 6 and under stay free": "7晚以上：85折 · 不可退款：9折 · 2名6岁及以下儿童免费",
   "Up to 2 children aged 6 and under stay free. Children 7 and older pay the same as adults. Everyone counts toward the 5-person maximum.": "最多2名6岁及以下儿童免费入住。7岁及以上儿童按成人计费。所有人均计入最多5人的限额。",
-  "children 6 and under": "名6岁及以下儿童"
+  "children 6 and under": "名6岁及以下儿童",
+  "The whole 3rd-floor apartment, just for you": "整套三楼公寓，专属于您"
  },
  "ko": {
   " + transfer {p}": " + 픽업·샌딩 {p}",
@@ -524,7 +524,6 @@ window.I18N={
   "A privacy curtain on every bed": "침대마다 가림막 커튼",
   "A private, newly renovated apartment for up to 5 guests. Fresh mountain air, a safe neighbourhood next to the police station, and pick-up from the airport or Ulaanbaatar.": "최대 5명이 머무는 새로 리모델링한 독채 아파트. 맑은 산 공기, 경찰서 옆 안전한 동네, 공항·울란바토르 픽업 서비스까지.",
   "A short drive from the new international airport, ideal before or after a flight.": "새 국제공항에서 차로 가까워 비행 전후 숙박에 딱 좋습니다.",
-  "A whole private floor, just for you": "한 층 전체를 단독으로",
   "About 3 hours up to Tsetsee Gün peak, 2,256 m.": "체체궁 봉(해발 2,256m)까지 약 3시간.",
   "About 5 km from Zuunmod. We can drop you off.": "준모드에서 약 5km. 차로 데려다 드립니다.",
   "Adults": "성인",
@@ -754,6 +753,7 @@ window.I18N={
   "Children 6 and under (free, max 2)": "6세 이하 어린이 (무료, 최대 2명)",
   "7+ nights: 15% off · Non-refundable: 10% off · 2 children 6 and under stay free": "7박 이상: 15% 할인 · 환불 불가: 10% 할인 · 6세 이하 어린이 2명 무료",
   "Up to 2 children aged 6 and under stay free. Children 7 and older pay the same as adults. Everyone counts toward the 5-person maximum.": "6세 이하 어린이 최대 2명까지 무료입니다. 7세 이상 어린이는 성인과 같은 요금입니다. 모든 인원은 최대 5명에 포함됩니다.",
-  "children 6 and under": "6세 이하 어린이"
+  "children 6 and under": "6세 이하 어린이",
+  "The whole 3rd-floor apartment, just for you": "3층 아파트 전체를 단독으로"
  }
 };
