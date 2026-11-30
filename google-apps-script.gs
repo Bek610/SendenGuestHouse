@@ -48,6 +48,12 @@ const ICAL_FEEDS = [
   { name: 'Trip.com', url: '' }
 ];
 
+// Trip.com iCal өгдөггүй тул захиалгын имэйлийг Gmail-ээс уншина (sendenguesthouse@gmail.com).
+const TRIP_MAIL = true;
+const TRIP_MAIL_QUERY = 'from:(trip.com OR ctrip.com OR ctripcorp.com OR tripcdn.com) newer_than:14d';
+const TRIP_LABEL = 'SendenTrip';
+const TRIP_EBOOKING_URL = 'https://ebooking.trip.com/calendar/rateplan';
+
 // Багана (0-ээс эхэлсэн). Хуучин 14 багана хэвээр, шинэ нь араас нь нэмэгдэнэ.
 const HEADERS = ['Огноо', 'Төлөв', 'Нэр', 'Утас', 'Өрөө', 'Ирэх', 'Гарах', 'Шөнө',
                  'Хүн', 'Нийт', 'Аялал', 'Аяллын өдөр', 'Тэмдэглэл', 'Хэл',
@@ -168,7 +174,7 @@ function book_(d) {
       (d.note ? 'Тэмдэглэл: ' + d.note + '\n' : '') +
       '\n' + (mn ? 'Монгол зочин — урьдчилгаа ' + deposit.toLocaleString('en-US') + '₮ дансаар.'
                  : 'Гадаад зочин — ирэхдээ бэлнээр төлнө. Баталгаажуулахаа мартуузай.') +
-      '\n\nАдмин: ' + SITE_URL + '/admin\nSheet: ' + SpreadsheetApp.getActiveSpreadsheet().getUrl()
+      '\n\n' + tripReminder_() + '\n\nАдмин: ' + SITE_URL + '/admin\nSheet: ' + SpreadsheetApp.getActiveSpreadsheet().getUrl()
   });
 
   const res = { ok: true, code: code, totalUsd: totalUsd, nights: nights };
@@ -277,6 +283,7 @@ function adminGuard_(pw) {
 
 // Таймер 15 минут тутамд ажиллуулна. Гараар Run дарж ч болно.
 function syncOta() {
+  if (TRIP_MAIL) { try { syncTripMail_(); } catch (err) { Logger.log('Trip.com mail: ' + err); } }
   const feeds = ICAL_FEEDS.filter(f => f.url);
   if (!feeds.length) return;
   const lock = LockService.getScriptLock();
@@ -329,12 +336,97 @@ function syncOta() {
   }
 }
 
+function tripReminder_() {
+  return TRIP_MAIL ? '⚠️ Trip.com дээр эдгээр өдрийг гараар хаана уу (Calendar → Room status → Closed):\n' + TRIP_EBOOKING_URL : '';
+}
+
+/* ---------------- Trip.com имэйл → Sheet ---------------- */
+
+const MONTHS_ = { jan: 1, feb: 2, mar: 3, apr: 4, may: 5, jun: 6, jul: 7, aug: 8, sep: 9, oct: 10, nov: 11, dec: 12 };
+const DATE_RE_ = '(\\d{4}[-/.年]\\s?\\d{1,2}[-/.月]\\s?\\d{1,2}日?|[A-Za-z]{3,9}\\.?\\s+\\d{1,2},?\\s+\\d{4}|\\d{1,2}\\s+[A-Za-z]{3,9}\\.?,?\\s+\\d{4})';
+
+function toYmd_(t) {
+  t = String(t).trim();
+  let m = t.match(/^(\d{4})\D\s?(\d{1,2})\D\s?(\d{1,2})/);
+  if (m) return m[1] + '-' + ('0' + m[2]).slice(-2) + '-' + ('0' + m[3]).slice(-2);
+  m = t.match(/^([A-Za-z]{3,9})\.?\s+(\d{1,2}),?\s+(\d{4})/) || t.match(/^(\d{1,2})\s+([A-Za-z]{3,9})\.?,?\s+(\d{4})/);
+  if (!m) return '';
+  const mon = MONTHS_[String(isNaN(m[1]) ? m[1] : m[2]).slice(0, 3).toLowerCase()];
+  const day = isNaN(m[1]) ? m[2] : m[1];
+  return mon ? m[3] + '-' + ('0' + mon).slice(-2) + '-' + ('0' + day).slice(-2) : '';
+}
+
+// Имэйлээс {from, to, id, guest} гаргана. Олдохгүй бол null.
+function parseTripMail_(text) {
+  const near = (words) => {
+    const m = text.match(new RegExp('(?:' + words + ')[^0-9A-Za-z]{0,40}' + DATE_RE_, 'i'));
+    return m ? toYmd_(m[1]) : '';
+  };
+  let from = near('check[- ]?in|arrival|入住'), to = near('check[- ]?out|departure|离店|退房');
+  if (!from || !to) {
+    const all = (text.match(new RegExp(DATE_RE_, 'g')) || []).map(toYmd_).filter(Boolean);
+    const uniq = all.filter((d, i) => all.indexOf(d) === i).sort();
+    const future = uniq.filter(d => d >= ymd_(new Date()));
+    if (future.length >= 2) { from = future[0]; to = future[1]; }
+  }
+  if (!from || !to || from >= to) return null;
+  const idm = text.match(/(?:order|booking|reservation|confirmation|订单)\s*(?:no\.?|number|id|#|号)?\s*[:：#]?\s*([0-9]{6,})/i);
+  const gm = text.match(/(?:guest(?:\s*name)?|入住人|客人)\s*[:：]\s*([^\n\r]{2,60})/i);
+  return { from: from, to: to, id: idm ? idm[1] : from + '_' + to, guest: gm ? gm[1].split(/\s+(?=\S*[:：])/)[0].trim() : '' };
+}
+
+function syncTripMail_() {
+  const label = GmailApp.getUserLabelByName(TRIP_LABEL) || GmailApp.createLabel(TRIP_LABEL);
+  const threads = GmailApp.search(TRIP_MAIL_QUERY + ' -label:' + TRIP_LABEL, 0, 20);
+  if (!threads.length) return;
+  const sh = getSheet_();
+  threads.forEach(th => {
+    th.getMessages().forEach(msg => {
+      const subj = msg.getSubject() || '';
+      const text = subj + '\n' + msg.getPlainBody();
+      const cancel = /cancel|取消/i.test(subj);
+      const isBooking = cancel || /new (booking|order|reservation)|booking confirm|reservation confirm|confirmed|新订单|预订/i.test(subj);
+      if (!isBooking) return;   // маркетинг, тайлан гэх мэт имэйлийг алгасна
+      const b = parseTripMail_(text);
+      if (!b) {
+        MailApp.sendEmail(NOTIFY_EMAIL, '[Trip.com] Имэйлийг уншиж чадсангүй: ' + subj,
+          'Trip.com-оос ирсэн энэ имэйлээс огноо олдсонгүй. Sheet-д гараар нэмж, Booking.com дээр өдрүүдийг хаана уу.\n\n' + subj);
+        return;
+      }
+      const uid = 'Trip.com:' + b.id;
+      const n = sh.getLastRow() - 1;
+      const rows = n > 0 ? sh.getRange(2, 1, n, HEADERS.length).getValues() : [];
+      const i = rows.findIndex(r => r[C.uid] === uid);
+      if (cancel) {
+        if (i >= 0 && rows[i][C.status] !== ST.CANCEL) {
+          sh.getRange(i + 2, C.status + 1).setValue(ST.CANCEL);
+          MailApp.sendEmail(NOTIFY_EMAIL, 'Trip.com захиалга цуцлагдлаа: ' + b.from + ' – ' + b.to,
+            'Сайт, Booking.com, Airbnb дээр эдгээр өдрүүд дахин нээгдэнэ (1–3 цагийн дотор).\n' + SpreadsheetApp.getActiveSpreadsheet().getUrl());
+        }
+        return;
+      }
+      if (i >= 0) return;   // аль хэдийн бичигдсэн
+      const row = new Array(HEADERS.length).fill('');
+      row[C.date] = new Date(); row[C.status] = ST.OK; row[C.name] = b.guest || 'Trip.com зочин';
+      row[C.room] = 'Бүтэн байр'; row[C.in] = b.from; row[C.out] = b.to;
+      row[C.nights] = Math.round((parseDate_(b.to) - parseDate_(b.from)) / 864e5);
+      row[C.source] = 'Trip.com'; row[C.uid] = uid; row[C.note] = 'Trip.com-оор хийгдсэн захиалга (имэйлээс)';
+      sh.appendRow(row.map(clean_));
+      MailApp.sendEmail(NOTIFY_EMAIL, 'Trip.com-оос шинэ захиалга: ' + b.from + ' – ' + b.to,
+        'Sheet-д нэмэгдэж, сайт дээр өдрүүд хаагдлаа. Booking.com, Airbnb дээр 1–3 цагийн дотор автоматаар хаагдана.\n' +
+        'Огноо зөв эсэхийг Trip.com eBooking-оос шалгаарай.\n' + SpreadsheetApp.getActiveSpreadsheet().getUrl());
+    });
+    th.addLabel(label);
+  });
+}
+
 function mailOta_(subject, ev, source) {
   MailApp.sendEmail({
     to: NOTIFY_EMAIL,
     subject: subject + ': ' + ev.from + ' – ' + ev.to,
     body: subject + '\nИрэх: ' + ev.from + '\nГарах: ' + ev.to + '\n' + (ev.summary || '') +
       '\n\nСайт дээр эдгээр өдрүүд хаагдсан. Дэлгэрэнгүйг ' + source + '-ийн удирдлагаас харна уу.\n' +
+      (source !== 'Trip.com' && /шинэ|өөрчлөгдлөө/.test(subject) ? tripReminder_() + '\n' : '') +
       SpreadsheetApp.getActiveSpreadsheet().getUrl()
   });
 }
@@ -370,7 +462,7 @@ function icalExport_() {
   if (n > 0) {
     sh.getRange(2, 1, n, HEADERS.length).getValues().forEach((r, i) => {
       if (r[C.status] === ST.CANCEL) return;
-      if (ICAL_FEEDS.some(f => f.name === r[C.source])) return;
+      if (ICAL_FEEDS.some(f => f.url && f.name === r[C.source])) return;   // өөрийн iCal-тай сувгийн захиалгыг буцааж илгээхгүй
       const a = ymd_(r[C.in]), b = ymd_(r[C.out]);
       if (!a || !b || a >= b) return;
       ev.push('BEGIN:VEVENT', 'UID:senden-' + (r[C.code] || 'row' + (i + 2)) + '@sendenguesthouse.com',
