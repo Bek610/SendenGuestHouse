@@ -117,8 +117,8 @@ function book_(d) {
   if (guests + kids > 5) return { ok: false, error: 'too many guests' };
   // 7+ шөнө: 15%; буцаалтгүй: 10% (хамт хэрэглэгдэхгүй). 6 ба доош насны 2 хүүхэд үнэгүй — үнэ бусад хүнээр (7+ насны хүүхэд насанд хүрэгчтэй адил).
   const nonref = nights < 7 && d.plan === 'nr';
-  const factor = nights >= 7 ? 0.85 : (nonref ? 0.9 : 1);
-  const planText = nights >= 7 ? 'Энгийн, 7+ шөнө −15%' : (nonref ? 'Буцаалтгүй −10%' : 'Энгийн');
+  const factor = 1; // хөнгөлөлтгүй (доод үнэ $50)
+  const planText = 'Энгийн';
   const totalUsd = Math.round((nights * RATES_USD[guests] * factor + (tr ? tr[1] * TRANSFER_USD : 0)) * 100) / 100;
   const deposit = depositMnt_(guests);
   const mn = !d.lang || d.lang === 'mn';   // ru/zh/ko/en зочид — гадаад, ирэхдээ төлнө

@@ -470,7 +470,7 @@ footer .credits a{color:inherit}
         <tr><td class="t" data-en="4 guests">4 хүн</td><td>$56.25</td><td>≈ 203,000₮</td></tr>
         <tr><td class="t" data-en="5 guests">5 хүн</td><td>$62.50</td><td>≈ 225,000₮</td></tr>
       </tbody></table>
-      <div class="mnt t" data-en="7+ nights: 15% off · Non-refundable: 10% off · 2 children 6 and under stay free">7-оос дээш шөнө: 15% хөнгөлөлт · Буцаалтгүй: 10% хямд · 6 ба түүнээс доош насны 2 хүүхэд үнэгүй</div>
+      <div class="mnt t" data-en="2 children 6 and under stay free">6 ба түүнээс доош насны 2 хүүхэд үнэгүй</div>
       <ul>
         <li class="t" data-en="Up to 5 guests">5 хүн хүртэл</li>
         <li class="t" data-en="2 bedrooms, living room, kitchen">2 унтлагын өрөө, зочны өрөө, гал тогоо</li>
@@ -629,8 +629,6 @@ footer .credits a{color:inherit}
           <ul>
             <li class="t" data-en="Free cancellation up to 5 days before arrival: any deposit is refunded in full.">Ирэхээс 5 хоногийн өмнө хүртэл үнэгүй цуцлах боломжтой бөгөөд урьдчилгааг бүрэн буцаан олгоно.</li>
             <li class="t" data-en="Cancelling within 5 days, or not arriving: the one-night deposit is not refunded. Bookings made on Booking.com or Trip.com follow the same policy there.">Ирэхээс 5 хоног хүрэхгүй хугацааны өмнө цуцалсан эсвэл ирээгүй тохиолдолд нэг шөнийн урьдчилгаа буцаагдахгүй. Booking.com, Trip.com-оор хийсэн захиалгад ч ижил нөхцөл үйлчилнэ.</li>
-            <li class="t" data-en="Non-refundable rate: 10% cheaper, but the payment is not refunded if you cancel or don't arrive.">Буцаалтгүй нөхцөл: 10% хямд боловч цуцалсан эсвэл ирээгүй тохиолдолд төлбөр буцаагдахгүй.</li>
-            <li class="t" data-en="Stays of 7 nights or more get 15% off, with the normal free cancellation.">7 ба түүнээс дээш шөнө байрлавал энгийн цуцлалтын нөхцөлтэйгөөр 15% хямдарна.</li>
             <li class="t" data-en="Up to 2 children aged 6 and under stay free. Children 7 and older pay the same as adults. Everyone counts toward the 5-person maximum.">6 ба түүнээс доош насны 2 хүртэлх хүүхэд үнэгүй байрлана. 7 ба түүнээс дээш насны хүүхэд насанд хүрэгчийн адил тооцогдоно. Бүгд нийт 5 хүний тоонд орно.</li>
             <li class="t" data-en="Changed your mind? Cancelling within 24 hours of booking is always free.">Захиалга өгснөөс хойш 24 цагийн дотор цуцлах нь ямагт үнэгүй.</li>
             <li class="t" data-en="Leaving early: unused nights after the first are refunded.">Эрт гарвал эхний шөнөөс бусад ашиглаагүй шөнийн төлбөрийг буцаана.</li>
@@ -689,7 +687,7 @@ footer .credits a{color:inherit}
       <div class="avail" id="avail" hidden aria-live="polite"></div>
       <div class="f"><label for="f-guests" class="t" data-en="Adults &amp; children 7+">Насанд хүрэгч, 7+ настай хүүхэд</label><select id="f-guests"><option>1</option><option selected>2</option><option>3</option><option>4</option><option>5</option></select></div>
       <div class="f"><label for="f-kids" class="t" data-en="Children 6 and under (free, max 2)">6 ба түүнээс доош насны хүүхэд (үнэгүй, 2 хүртэл)</label><select id="f-kids"><option selected>0</option><option>1</option><option>2</option></select></div>
-      <fieldset class="f full plan" id="planbox"><legend class="t" data-en="Rate">Үнийн нөхцөл</legend>
+      <fieldset class="f full plan" id="planbox" hidden><legend class="t" data-en="Rate">Үнийн нөхцөл</legend>
         <label class="check"><input type="radio" name="plan" value="std" checked><span><b class="t" data-en="Standard">Энгийн</b> · <span class="t" data-en="free cancellation up to 5 days before arrival">ирэхээс 5 хоногийн өмнө хүртэл үнэгүй цуцална</span></span></label>
         <label class="check" id="nrOpt"><input type="radio" name="plan" value="nr"><span><b class="t" data-en="Non-refundable: 10% off">Буцаалтгүй: 10% хямд</b> · <span class="t" data-en="no refund if you cancel or don't arrive">цуцалсан эсвэл ирээгүй тохиолдолд мөнгө буцаагдахгүй</span></span></label>
         <small class="t" id="weeklyNote" data-en="Staying 7+ nights? You get 15% off with free cancellation." hidden>7-оос дээш шөнө байрлах бол үнэгүй цуцлах нөхцөлтэйгөөр 15% хямдарна.</small>
@@ -755,7 +753,7 @@ const BOOKING_URL="https://script.google.com/macros/s/AKfycbxHxvSDqSDjPcN2o7Zcdz
 const RATES={1:50,2:50,3:53.13,4:56.25,5:62.5}, MNT_PER_USD=3600;
 const gN=()=>Math.min(Math.max(+$("f-guests").value||1,1),5);
 const rate=()=>RATES[gN()];
-const WEEKLY=0.15, NONREF=0.10;   // 7+ шөнө: 15%; буцаалтгүй: 10% (Booking.com-той ижил, хамт хэрэглэгдэхгүй)
+const WEEKLY=0, NONREF=0;   // Хөнгөлөлтгүй (доод үнэ $50)
 const plan=()=>{const r=document.querySelector('input[name="plan"]:checked');return r?r.value:"std"};
 const disc=n=>n>=7?WEEKLY:(plan()==="nr"?NONREF:0);
 const stayUsd=n=>n*rate()*(1-disc(n));
@@ -855,10 +853,10 @@ function showAvail(){
 }
 function loadBooked(){if(!BOOKING_URL)return;fetch(BOOKING_URL+"?action=booked").then(r=>r.json()).then(j=>{if(j.ok&&Array.isArray(j.booked)){BOOKED=j.booked;showAvail()}}).catch(()=>{})}
 function total(){
-  {const w=nights()>=7;$("weeklyNote").hidden=!w;$("nrOpt").hidden=w;if(w){const s=document.querySelector('input[name="plan"][value="std"]');if(s)s.checked=true}}
+  
   const n=Math.max(nights(),0),t=trips(),tr=t?T(" + тосох/үдэх {p}"," + transfer {p}",{p:"$"+t*TRANSFER_USD}):"";
   $("tot").textContent=usd(stayUsd(n)+t*TRANSFER_USD);
-  $("tot-label").textContent=n>0?T("{n} шөнө × {p} (≈ {m}₮)","{n} night(s) × {p}",{n,p:usd(rate()),m:mnt(stayUsd(n))})+(n>=7?T(" · 7+ шөнө: −15%"," · 7+ nights: −15%"):(plan()==="nr"?T(" · буцаалтгүй: −10%"," · non-refundable: −10%"):""))+tr:T("Өдрөө сонгоно уу","Choose your dates");
+  $("tot-label").textContent=n>0?T("{n} шөнө × {p} (≈ {m}₮)","{n} night(s) × {p}",{n,p:usd(rate()),m:mnt(stayUsd(n))})+tr:T("Өдрөө сонгоно уу","Choose your dates");
 }
 ["f-in","f-out"].forEach(id=>$(id).addEventListener("change",()=>{total();showAvail()}));
 $("f-pick").addEventListener("change",e=>{$("pickbox").hidden=!e.target.checked;total()});
@@ -891,7 +889,7 @@ $("bookForm").addEventListener("submit",e=>{
     v("f-email")&&`Email: ${v("f-email")}`,
     `${T("Ирэх","Check-in")}: ${v("f-in")} · ${T("Гарах","Check-out")}: ${v("f-out")} (${n} ${T("шөнө","nights")})`,
     `${T("Хүний тоо","Guests")}: ${v("f-guests")}${+v("f-kids")?" + "+v("f-kids")+" "+T("хүүхэд (6 ба доош)","children 6 and under"):""}`,
-    `${T("Үнийн нөхцөл","Rate")}: ${plan()==="nr"&&n<7?T("Буцаалтгүй (−10%)","Non-refundable (−10%)"):T("Энгийн","Standard")+(n>=7?" (−15%)":"")}`,
+    `${T("Үнийн нөхцөл","Rate")}: ${T("Энгийн","Standard")}`,
     `${T("Нийт","Total")}: ${usd(stayUsd(n)+trips()*TRANSFER_USD)}`,
     pick&&`${T("Тосох/үдэх","Transfer")}: ${N(pick)} ${v("f-flight")}`,
     tourOn&&`${T("Аялал","Tour")}: ${N(tour)}, ${v("f-tour-date")}`,
@@ -901,7 +899,7 @@ $("bookForm").addEventListener("submit",e=>{
   const showCopy=()=>{$("doneHead").textContent=T("Илгээж чадсангүй. Доорх мэдээллийг хуулж +976 9901 2835 дугаар руу илгээнэ үү.","Couldn't send. Copy this and send it to +976 9901 2835 or sendenguesthouse@gmail.com.");$("copyBtn").hidden=false;$("done").hidden=false};
   if(!BOOKING_URL||v("f-company")){showCopy();return}
   const btn=$("sendBtn");btn.disabled=true;
-  const data={action:"book",name:v("f-name"),phone:v("f-phone"),email:v("f-email"),room:"Бүтэн байр",checkin:v("f-in"),checkout:v("f-out"),nights:n,guests:v("f-guests"),kids:v("f-kids"),plan:n<7?plan():"std",total:usd(stayUsd(n)+trips()*TRANSFER_USD),transfer:pick?pick.id:"",flight:pick?v("f-flight"):"",tour:tourOn?tour.mn:"",tourDate:tourOn?v("f-tour-date"):"",note:extra,lang};
+  const data={action:"book",name:v("f-name"),phone:v("f-phone"),email:v("f-email"),room:"Бүтэн байр",checkin:v("f-in"),checkout:v("f-out"),nights:n,guests:v("f-guests"),kids:v("f-kids"),plan:"std",total:usd(stayUsd(n)+trips()*TRANSFER_USD),transfer:pick?pick.id:"",flight:pick?v("f-flight"):"",tour:tourOn?tour.mn:"",tourDate:tourOn?v("f-tour-date"):"",note:extra,lang};
   fetch(BOOKING_URL,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(data)})
     .then(r=>r.json()).then(j=>{
       if(j.error==="dates_taken"){$("err").textContent=T("Уучлаарай, яг одоо өөр хүн эдгээр өдрийг захиаллаа. Өөр өдөр сонгоно уу.","Sorry, someone just booked these dates. Please choose other dates.");$("err").hidden=false;loadBooked();return}
