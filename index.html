@@ -19,6 +19,7 @@
 {
  "@context": "https://schema.org",
  "@type": "LodgingBusiness",
+  "sameAs": ["https://www.airbnb.com/rooms/1830049008297952618", "https://www.trip.com/hotels/detail/?hotelId=136789622"],
  "name": "Senden Guest House",
  "alternateName": "Сэндэн гэр буудал",
  "description": "Whole private apartment for up to 5 guests in Zuunmod, Töv Province, at the foot of Bogd Khan Mountain near Ulaanbaatar and Chinggis Khaan International Airport. Two bedrooms, living room, large kitchen, washer and dryer. Airport pick-up and drop-off available.",
@@ -618,7 +619,7 @@ footer .credits a{color:inherit}
         <h3 class="t" data-en="Payment">💳 Төлбөр</h3>
         <div class="pay">
           <div><b class="t" data-en="Guests from Mongolia">Монгол зочид</b><span class="t" data-en="Pay a deposit by bank transfer. We send the account details when we confirm.">Урьдчилгаа төлбөрийг дансаар шилжүүлнэ. Дансны мэдээллийг захиалга баталгаажуулахдаа илгээнэ.</span></div>
-          <div><b class="t" data-en="International guests">Гадаад зочид</b><span class="t" data-en="Send your request and we'll confirm by email within 24 hours. Pay on arrival in cash (USD or MNT). Prefer to pay by card? Book through Booking.com or Trip.com.">Захиалгаа илгээвэл бид 24 цагийн дотор имэйлээр баталгаажуулна. Төлбөрийг ирэхдээ бэлнээр (USD эсвэл ₮) төлнө. Картаар төлөх бол Booking.com эсвэл Trip.com-оор захиална уу.</span></div>
+          <div><b class="t" data-en="International guests">Гадаад зочид</b><span class="t" data-en="Send your request and we'll confirm by email within 24 hours. Pay on arrival in cash (USD or MNT). Prefer to pay by card? Book through Airbnb, Booking.com or Trip.com.">Захиалгаа илгээвэл бид 24 цагийн дотор имэйлээр баталгаажуулна. Төлбөрийг ирэхдээ бэлнээр (USD эсвэл ₮) төлнө. Картаар төлөх бол Airbnb, Booking.com эсвэл Trip.com-оор захиална уу.</span></div>
           <div class="ota" id="otaPay" hidden></div>
         </div>
         <p class="note t" data-en="Mongolian guests: the booking is confirmed once the deposit arrives. International guests: we reconfirm with you 2 days before arrival.">Монгол зочид: урьдчилгаа орсны дараа захиалга баталгаажна. Гадаад зочид: ирэхээс 2 хоногийн өмнө дахин баталгаажуулна.</p>
@@ -760,7 +761,7 @@ const stayUsd=n=>n*rate()*(1-disc(n));
 const usd=x=>"$"+(Math.round(x*100)/100).toFixed(2).replace(/\.00$/,"");
 const mnt=x=>(Math.round(x*MNT_PER_USD/1000)*1000).toLocaleString("en-US");
 // Booking.com, Trip.com дээрх хуудасны линк. Хоосон бол товч харагдахгүй.
-const OTA=[{name:"Booking.com",url:""},{name:"Trip.com",url:""}];
+const OTA=[{name:"Airbnb",url:"https://www.airbnb.com/rooms/1830049008297952618"},{name:"Booking.com",url:"https://www.booking.com/searchresults.html?dest_id=17762343&dest_type=hotel"},{name:"Trip.com",url:"https://www.trip.com/hotels/detail/?hotelId=136789622"}];
 const TOURS=[
   {id:"manz",mn:"Манзушир хийд, шилмүүст ой",en:"Manzushir Monastery & coniferous forest",dmn:"Хийдийн туурь, музейг үзэж, ойгоор алхана.",den:"Monastery ruins, museum and a forest walk.",dur:["Хагас өдөр","Half day"]},
   {id:"bogd",mn:"Богд хан уулын явган аялал",en:"Bogd Khan mountain hike",dmn:"Манзушир хийдээс Цэцээ гүн оргил (2,256 м) хүртэл, 5–6 цаг.",den:"From Manzushir Monastery to Tsetsee Gün peak (2,256 m), 5–6 hours.",dur:["Бүтэн өдөр","Full day"]},
