@@ -146,6 +146,8 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .brand{display:inline-flex;align-items:center;gap:10px}
 .brand img{width:44px;height:44px;border-radius:10px}
 .flogo{border-radius:12px;height:auto;max-width:240px}
+.brand img.hlogo{width:auto;height:58px;border-radius:8px}
+@media (max-width:640px){.brand img.hlogo{width:auto;height:46px}}
 .brand{min-width:0;flex-shrink:1;overflow:hidden}
 .brand img{flex-shrink:0}
 .links{flex-shrink:0}
@@ -398,7 +400,7 @@ footer .credits a{color:inherit}
 
 <header class="nav">
   <div class="wrap">
-    <a class="brand" href="#top"><img src="/brand/senden-mark-yurt.png" alt="" width="44" height="44"><span class="bt"><span>Senden</span><small>Guest House</small></span></a>
+    <a class="brand" href="#top" aria-label="Senden Guest House"><img class="hlogo" src="/brand/senden-logo-header.jpg" alt="Senden Guest House" width="118" height="58"></a>
     <nav class="links">
       <a href="#apartment" class="t" data-en="The home">Байр</a>
       <a href="#photos" class="t" data-en="Photos">Зураг</a>
@@ -729,7 +731,7 @@ footer .credits a{color:inherit}
 
 <footer>
   <div class="wrap">
-    <img class="flogo" src="/brand/senden-logo-wide.jpg" alt="Senden Guest House" width="240" height="144" loading="lazy">
+    <img class="flogo" src="/brand/senden-logo-wide.jpg" alt="Senden Guest House" width="240" height="118" loading="lazy">
     <div>© 2026 Senden Guest House · sendenguesthouse.com · Zuunmod, Töv, Mongolia · +976 9901 2835 · sendenguesthouse@gmail.com</div>
     <div class="credits"><span class="t" data-en="Photos (Wikimedia Commons):">Зургууд (Wikimedia Commons):</span>
       <a href="https://commons.wikimedia.org/wiki/File:Bogd_Khan_Mountain.jpg" target="_blank" rel="noopener">Bogd Khan Mountain</a> – Chongkian, CC BY-SA 4.0 ·
