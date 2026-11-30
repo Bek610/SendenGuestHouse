@@ -7,42 +7,52 @@
 <title>Senden · Админ</title>
 <link rel="icon" type="image/png" href="/favicon.png">
 <style>
-:root{--bg:#f6f4ef;--surface:#fff;--fg:#17202c;--muted:#5a6575;--line:#e2ddd2;--blue:#1c3d6e;--gold:#c98a1b;--gold-soft:#fbf1dc;--green:#2e6b4f;--red:#b23a2e;color-scheme:light}
-@media (prefers-color-scheme:dark){:root{--bg:#0f141b;--surface:#161d27;--fg:#e8ecf2;--muted:#9aa6b6;--line:#263040;--blue:#8fb3ea;--gold:#efb54a;--gold-soft:#2a2214;--green:#7cc7a2;--red:#ff8a7a;color-scheme:dark}}
+:root{--bg:#f6f4ef;--surface:#fff;--fg:#17202c;--muted:#5a6575;--line:#e2ddd2;--blue:#1c3d6e;--gold:#c98a1b;--gold-soft:#fbf1dc;--green:#2e6b4f;--red:#b23a2e;--red-soft:#fbe9e6;color-scheme:light}
+@media (prefers-color-scheme:dark){:root{--bg:#0f141b;--surface:#161d27;--fg:#e8ecf2;--muted:#9aa6b6;--line:#263040;--blue:#8fb3ea;--gold:#efb54a;--gold-soft:#2a2214;--green:#7cc7a2;--red:#ff8a7a;--red-soft:#2c1714;color-scheme:dark}}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.5 "Segoe UI",system-ui,-apple-system,sans-serif}
-.wrap{max-width:960px;margin:0 auto;padding:24px 16px 60px}
-header{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:20px}
-h1{font-size:1.5rem;margin:0}
-h2{font-size:1.05rem;margin:28px 0 10px;color:var(--muted)}
+body{margin:0;background:var(--bg);color:var(--fg);font:17px/1.5 "Segoe UI",system-ui,-apple-system,sans-serif}
+.wrap{max-width:860px;margin:0 auto;padding:20px 14px 60px}
+header{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:18px}
+h1{font-size:1.45rem;margin:0}
+h2{font-size:1.2rem;margin:30px 0 12px;display:flex;align-items:center;gap:10px}
+h2 .n{background:var(--red);color:#fff;border-radius:999px;font-size:.85rem;padding:1px 10px}
+h2 .n.zero{background:var(--green)}
 button,input{font:inherit}
-.btn{border:0;border-radius:999px;padding:10px 18px;font-weight:700;cursor:pointer;min-height:44px}
+.btn{border:0;border-radius:999px;padding:11px 20px;font-weight:700;cursor:pointer;min-height:46px;text-decoration:none;display:inline-flex;align-items:center;gap:6px}
 .btn.ok{background:var(--green);color:#fff}.btn.no{background:transparent;color:var(--red);border:1.5px solid var(--red)}
 .btn.main{background:var(--gold);color:#1b1305}.btn.ghost{background:transparent;border:1.5px solid var(--line);color:var(--fg)}
+.btn.link{background:var(--blue);color:#fff}
 .btn:disabled{opacity:.55;cursor:default}
 form{display:flex;gap:10px;flex-wrap:wrap;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:18px}
-input{flex:1 1 220px;padding:11px 13px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--fg);font-size:16px}
+input{flex:1 1 220px;padding:12px 14px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--fg);font-size:17px}
 .err{color:var(--red);font-weight:700}
 .list{display:grid;gap:12px}
-.item{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:16px;display:grid;gap:8px}
-.top{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:baseline}
-.code{font-weight:800;font-size:1.15rem;letter-spacing:.04em}
-.st{font-size:.8rem;font-weight:800;border-radius:999px;padding:3px 10px;white-space:nowrap}
-.st.check{background:var(--gold-soft);color:var(--gold)}.st.new{background:color-mix(in srgb,var(--blue) 14%,transparent);color:var(--blue)}
-.st.ok{background:color-mix(in srgb,var(--green) 15%,transparent);color:var(--green)}
-.meta{color:var(--muted);font-size:.92rem;display:flex;flex-wrap:wrap;gap:4px 16px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:16px;display:grid;gap:8px}
+.task{border-left:6px solid var(--gold)}
+.task.urgent{border-left-color:var(--red);background:linear-gradient(90deg,var(--red-soft),var(--surface) 40%)}
+.task h3{margin:0;font-size:1.1rem}
+.what{margin:0;font-size:1rem}
+.dates{font-weight:800;font-size:1.1rem}
+.meta{color:var(--muted);font-size:.95rem;display:flex;flex-wrap:wrap;gap:4px 16px}
 .meta b{color:var(--fg)}
 .acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:4px}
-.empty{color:var(--muted);padding:14px 0}
-.ical{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:16px;margin-top:28px;font-size:.9rem;color:var(--muted)}
-.ical code{display:block;margin-top:6px;color:var(--fg);overflow-wrap:anywhere;user-select:all}
+.top{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center}
+.src{font-size:.82rem;font-weight:800;border-radius:999px;padding:3px 12px;white-space:nowrap;color:#fff}
+.src.site{background:#2e6b4f}.src.booking{background:#003b95}.src.airbnb{background:#e0484d}.src.trip{background:#287dfa}
+.pill{font-size:.82rem;font-weight:800;border-radius:999px;padding:3px 10px;background:var(--gold-soft);color:var(--gold)}
+.pill.soon{background:var(--red);color:#fff}
+.empty{color:var(--muted);padding:6px 0;margin:0}
+.done{color:var(--green);font-weight:700;margin:0}
+details{margin-top:30px;color:var(--muted);font-size:.9rem}
+details code{display:block;margin-top:6px;color:var(--fg);overflow-wrap:anywhere;user-select:all}
+.legend{display:flex;gap:8px;flex-wrap:wrap;margin:-4px 0 10px}
 </style>
 </head>
 <body>
 <div class="wrap">
   <header>
-    <h1>Senden · Захиалгын удирдлага</h1>
-    <div><button class="btn ghost" id="reload" hidden>Шинэчлэх</button> <button class="btn ghost" id="logout" hidden>Гарах</button></div>
+    <h1>Senden · Захиалга</h1>
+    <div><button class="btn ghost" id="reload" hidden>↻ Шинэчлэх</button> <button class="btn ghost" id="logout" hidden>Гарах</button></div>
   </header>
 
   <form id="login">
@@ -53,45 +63,112 @@ input{flex:1 1 220px;padding:11px 13px;border:1px solid var(--line);border-radiu
 
   <div id="app" hidden>
     <p class="err" id="appErr" hidden></p>
-    <h2>Төлбөр шалгах (зочин "Шилжүүлсэн" гэж мэдэгдсэн)</h2>
-    <div class="list" id="l-check"></div>
-    <h2>Шинэ захиалга (төлбөр хүлээж буй / гадаад зочин)</h2>
-    <div class="list" id="l-new"></div>
-    <h2>Баталгаажсан, удахгүй ирэх</h2>
-    <div class="list" id="l-ok"></div>
-    <div class="ical">Booking.com, Trip.com-ын "Import calendar" хэсэгт өгөх холбоос (манай сайтын захиалгууд тэнд хаагдана):<code id="icalUrl"></code></div>
+
+    <h2>📋 Хийх ажил <span class="n" id="taskN">0</span></h2>
+    <div class="list" id="tasks"></div>
+
+    <h2>📅 Ирэх захиалгууд</h2>
+    <div class="legend"><span class="src site">Сайт</span><span class="src booking">Booking.com</span><span class="src airbnb">Airbnb</span><span class="src trip">Trip.com</span></div>
+    <div class="list" id="upcoming"></div>
+
+    <details><summary>Тусламж ба холбоос</summary>
+      <p>• Booking.com, Airbnb, сайтын захиалгууд бие биендээ автоматаар хаагдана (1–3 цаг). Зөвхөн Trip.com-ыг гараар хаана — "Хийх ажил" хэсэгт гарч ирнэ.</p>
+      <p>• Booking.com, Airbnb-ийн захиалгыг тэдний апп дээр удирдана. Энд зөвхөн харагдана.</p>
+      <p>Booking.com / Airbnb-д "Import calendar" хэсэгт өгөх манай сайтын холбоос:<code id="icalUrl"></code></p>
+    </details>
   </div>
 </div>
 
 <script>
 {
 const BOOKING_URL="https://script.google.com/macros/s/AKfycbxHxvSDqSDjPcN2o7Zcdz3CqqFRr75ZC1I3EhUKZdZvzUN2H3Ba3wirce4nAGY-o37r/exec";
+const TRIP_URL="https://ebooking.trip.com/calendar/rateplan";
 const $=id=>document.getElementById(id);
 const esc=x=>String(x??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 let pw="";try{pw=sessionStorage.getItem("sgh-admin")||""}catch(e){}
-
 const call=body=>fetch(BOOKING_URL,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(Object.assign({password:pw},body))}).then(r=>r.json());
 
-function card(it){
-  const cls=it.status==="Төлбөр шалгах"?"check":it.status==="Баталгаажсан"?"ok":"new";
-  const site=!it.source||it.source==="Сайт";
-  const acts=!it.code?`<span class="meta">Код байхгүй (хуучин эсвэл гараар нэмсэн мөр). Sheet дээрээс засна уу.</span>`
-    :`<div class="acts">${it.status!=="Баталгаажсан"?`<button class="btn ok" data-op="confirm" data-code="${esc(it.code)}">${it.lang&&it.lang!=="mn"?"Баталгаажуулах":"Төлбөр орсон"}</button>`:""}
-      <button class="btn no" data-op="cancel" data-code="${esc(it.code)}">Цуцлах</button></div>`;
-  return `<article class="item">
-    <div class="top"><span class="code">${esc(it.code||"—")} · ${esc(it.name)}</span><span class="st ${cls}">${esc(it.status)}</span></div>
-    <div class="meta"><span><b>${esc(it.checkin)}</b> → <b>${esc(it.checkout)}</b> (${esc(it.nights)} шөнө)</span><span>${esc(it.guests)} хүн</span><span>Нийт <b>${esc(it.total)}</b></span>
-      ${it.phone?`<span>☎ ${esc(it.phone)}</span>`:""}${it.email?`<span>${esc(it.email)}</span>`:""}
-      <span>${site?(it.lang&&it.lang!=="mn"?"Гадаад зочин ("+esc(it.lang)+") · ирэхдээ бэлнээр":"Монгол зочин · урьдчилгаа дансаар"):esc(it.source)}</span>${it.paid?`<span>Төлбөр: ${esc(it.paid)}</span>`:""}</div>
-    ${it.transfer?`<div class="meta">🚗 ${esc(it.transfer)}</div>`:""}${it.tour?`<div class="meta">Аялал: ${esc(it.tour)}</div>`:""}${it.note?`<div class="meta">${esc(it.note)}</div>`:""}
-    ${site?acts:`<div class="meta">${esc(it.source)}-оос автоматаар орсон. Тэндээ удирдана.</div>`}
+const WD=["Ня","Да","Мя","Лх","Пү","Ба","Бя"];
+const pd=s=>{const p=String(s).split("-").map(Number);return new Date(p[0],p[1]-1,p[2])};
+const dmn=s=>{if(!s)return"";const d=pd(s);return `${d.getMonth()+1}-р сарын ${d.getDate()} (${WD[d.getDay()]})`};
+const range=it=>`${dmn(it.checkin)} → ${dmn(it.checkout)}`;
+const today=new Date();today.setHours(0,0,0,0);
+const daysTo=s=>Math.round((pd(s)-today)/864e5);
+const when=it=>{const n=daysTo(it.checkin);return n<=0?"Одоо байрлаж байна":n===1?"Маргааш ирнэ":n<=7?n+" хоногийн дараа":""};
+const SRC={"Сайт":["site","Сайт"],"Booking.com":["booking","Booking.com"],"Airbnb":["airbnb","Airbnb"],"Trip.com":["trip","Trip.com"]};
+const src=it=>{const s=SRC[it.source||"Сайт"]||["site",it.source];return `<span class="src ${s[0]}">${esc(s[1])}</span>`};
+const isSite=it=>!it.source||it.source==="Сайт";
+const foreign=it=>it.lang&&it.lang!=="mn";
+const cleanName=n=>/CLOSED|Not available|Reserved|Blocked/i.test(n||"")?"":n;
+const btn=(cls,op,key,label)=>`<button class="btn ${cls}" data-op="${op}" data-key="${esc(key)}" data-label="${esc(label)}">${label}</button>`;
+const tripLink=`<a class="btn link" href="${TRIP_URL}" target="_blank" rel="noopener">Trip.com нээх ↗</a>`;
+
+function tasksOf(items){
+  const t=[];
+  items.forEach(it=>{
+    if(it.status==="Цуцалсан"){
+      if(it.trip)t.push({it,kind:"reopen"});
+      return;
+    }
+    if(isSite(it)&&it.status==="Төлбөр шалгах")t.push({it,kind:"paid"});
+    else if(isSite(it)&&it.status==="Шинэ")t.push({it,kind:"new"});
+    if(!it.trip)t.push({it,kind:it.source==="Trip.com"?"tripcheck":"tripclose"});
+  });
+  return t.sort((a,b)=>a.it.checkin<b.it.checkin?-1:1);
+}
+
+function taskCard({it,kind}){
+  const urgent=daysTo(it.checkin)<=2;
+  const who=[cleanName(it.name),it.phone&&"☎ "+it.phone].filter(Boolean).map(esc).join(" · ");
+  let title,what,acts;
+  if(kind==="paid"){
+    title="💰 Төлбөр шалгах";
+    what=`Зочин урьдчилгаагаа шилжүүлсэн гэж байна. Дансаа шалга — <b>${esc(it.code)}</b> гэсэн утгатай гүйлгээ орсон уу?`;
+    acts=btn("ok","confirm",it.key,"Мөнгө орсон ✓")+btn("no","cancel",it.key,"Цуцлах");
+  }else if(kind==="new"){
+    title=foreign(it)?"📞 Гадаад зочин — баталгаажуулах":"⏳ Урьдчилгаа хүлээж байна";
+    what=foreign(it)?`Зочинтой холбогдож ирэх эсэхийг баталгаажуул. Ирэхдээ бэлнээр төлнө.`:`Зочин урьдчилгаа шилжүүлээгүй байна. Төлөхгүй бол цуцал.`;
+    acts=btn("ok","confirm",it.key,foreign(it)?"Баталгаажуулах ✓":"Мөнгө орсон ✓")+btn("no","cancel",it.key,"Цуцлах");
+  }else if(kind==="tripclose"){
+    title="🔒 Trip.com дээр хаах";
+    what=`${src(it)} захиалга орсон. Trip.com дээр эдгээр өдрийг <b>Closed</b> болго.`;
+    acts=tripLink+btn("ok","trip_done",it.key,"Хаасан ✓");
+  }else if(kind==="tripcheck"){
+    title="✈️ Trip.com-оос шинэ захиалга";
+    what=`Сайт, Booking.com, Airbnb дээр автоматаар хаагдана. Trip.com дээр огноо зөв эсэхийг шалга.`;
+    acts=tripLink+btn("ok","trip_done",it.key,"Зөв ✓");
+  }else{
+    title="🔓 Trip.com дээр дахин нээх";
+    what=`${src(it)} захиалга цуцлагдсан. Trip.com дээр эдгээр өдрийг <b>Bookable</b> болго.`;
+    acts=tripLink+btn("ok","trip_reopened",it.key,"Нээсэн ✓");
+  }
+  return `<article class="card task${urgent?" urgent":""}">
+    <div class="top"><h3>${title}</h3>${when(it)?`<span class="pill${urgent?" soon":""}">${when(it)}</span>`:""}</div>
+    <div class="dates">${range(it)} · ${esc(it.nights)} шөнө</div>
+    <p class="what">${what}</p>
+    ${who?`<div class="meta">${who}</div>`:""}
+    <div class="acts">${acts}</div>
+  </article>`;
+}
+
+function bookingCard(it){
+  const name=cleanName(it.name)||(it.source==="Booking.com"?"Booking.com захиалга / хаалттай өдөр":it.source+" захиалга");
+  const status=isSite(it)?(it.status==="Баталгаажсан"?"✅ Баталгаажсан":it.status==="Төлбөр шалгах"?"💰 Төлбөр шалгах":"⏳ Хүлээгдэж буй"):"";
+  const pay=isSite(it)?(foreign(it)?"Ирэхдээ бэлнээр төлнө":"Урьдчилгаа дансаар"+(it.paid?" · орсон "+it.paid:"")):"Төлбөрийг "+it.source+" дээр харна";
+  return `<article class="card">
+    <div class="top"><span class="dates">${range(it)}</span><span>${when(it)?`<span class="pill${daysTo(it.checkin)<=1?" soon":""}">${when(it)}</span> `:""}${src(it)}</span></div>
+    <div class="meta"><b>${esc(name)}</b>${it.phone?`<span>☎ ${esc(it.phone)}</span>`:""}<span>${esc(it.nights)} шөнө</span>${it.guests!==""?`<span>${esc(it.guests)} хүн</span>`:""}${it.total?`<span>Нийт <b>${esc(it.total)}</b></span>`:""}</div>
+    <div class="meta">${status?`<span>${status}</span>`:""}<span>${esc(pay)}</span>${it.code?`<span>Код ${esc(it.code)}</span>`:""}</div>
+    ${it.transfer?`<div class="meta">🚗 ${esc(it.transfer)}</div>`:""}${it.tour?`<div class="meta">🏞 ${esc(it.tour)}</div>`:""}${it.note&&isSite(it)?`<div class="meta">📝 ${esc(it.note)}</div>`:""}
   </article>`;
 }
 
 function render(items){
-  const g={check:[],nw:[],ok:[]};
-  items.forEach(it=>(it.status==="Төлбөр шалгах"?g.check:it.status==="Баталгаажсан"?g.ok:g.nw).push(it));
-  [["l-check",g.check],["l-new",g.nw],["l-ok",g.ok]].forEach(([id,arr])=>{$(id).innerHTML=arr.length?arr.map(card).join(""):`<p class="empty">Одоогоор алга.</p>`});
+  const tasks=tasksOf(items);
+  $("taskN").textContent=tasks.length;$("taskN").classList.toggle("zero",!tasks.length);
+  $("tasks").innerHTML=tasks.length?tasks.map(taskCard).join(""):`<p class="done">✅ Хийх ажил алга. Бүх зүйл цэгцтэй.</p>`;
+  const up=items.filter(it=>it.status!=="Цуцалсан");
+  $("upcoming").innerHTML=up.length?up.map(bookingCard).join(""):`<p class="empty">Ирэх захиалга алга.</p>`;
 }
 
 function load(){
@@ -112,14 +189,14 @@ $("reload").addEventListener("click",()=>load().catch(err=>{$("appErr").textCont
 $("logout").addEventListener("click",()=>{try{sessionStorage.removeItem("sgh-admin")}catch(e){}location.reload()});
 $("app").addEventListener("click",e=>{
   const b=e.target.closest("button[data-op]");if(!b)return;
-  const op=b.dataset.op,code=b.dataset.code;
+  const op=b.dataset.op,key=b.dataset.key;
   if(op==="cancel"&&!confirmBox(b))return;
   b.disabled=true;b.textContent="Түр хүлээнэ үү…";
-  call({action:"admin_set",op,code}).then(j=>{if(!j.ok)throw new Error(j.error||"Алдаа");return load()})
-    .catch(err=>{$("appErr").textContent=err.message;$("appErr").hidden=false;b.disabled=false;b.textContent=op==="cancel"?"Цуцлах":"Төлбөр орсон"});
+  call({action:"admin_set",op,key,code:key}).then(j=>{if(!j.ok)throw new Error(j.error||"Алдаа");return load()})
+    .catch(err=>{$("appErr").textContent=err.message;$("appErr").hidden=false;b.disabled=false;b.textContent=b.dataset.label});
 });
 // Цуцлахыг санамсаргүй дарахаас: эхний дарахад асууна, хоёр дахь дарахад цуцална
-function confirmBox(b){if(b.dataset.sure)return true;b.dataset.sure="1";b.textContent="Үнэхээр цуцлах уу? Дахин дар";setTimeout(()=>{delete b.dataset.sure;b.textContent="Цуцлах"},4000);return false}
+function confirmBox(b){if(b.dataset.sure)return true;b.dataset.sure="1";b.textContent="Үнэхээр цуцлах уу? Дахин дар";setTimeout(()=>{delete b.dataset.sure;b.textContent=b.dataset.label},4000);return false}
 
 if(pw)load().catch(()=>{pw="";try{sessionStorage.removeItem("sgh-admin")}catch(e){}});
 }

@@ -57,10 +57,10 @@ const TRIP_EBOOKING_URL = 'https://ebooking.trip.com/calendar/rateplan';
 // Багана (0-ээс эхэлсэн). Хуучин 14 багана хэвээр, шинэ нь араас нь нэмэгдэнэ.
 const HEADERS = ['Огноо', 'Төлөв', 'Нэр', 'Утас', 'Өрөө', 'Ирэх', 'Гарах', 'Шөнө',
                  'Хүн', 'Нийт', 'Аялал', 'Аяллын өдөр', 'Тэмдэглэл', 'Хэл',
-                 'Код', 'Имэйл', 'Тосох/үдэх', 'Төлбөр орсон', 'Эх сурвалж', 'Гадны ID'];
+                 'Код', 'Имэйл', 'Тосох/үдэх', 'Төлбөр орсон', 'Эх сурвалж', 'Гадны ID', 'Trip.com хаасан'];
 const C = { date: 0, status: 1, name: 2, phone: 3, room: 4, in: 5, out: 6, nights: 7, guests: 8,
             total: 9, tour: 10, tourDate: 11, note: 12, lang: 13, code: 14, email: 15,
-            transfer: 16, paid: 17, source: 18, uid: 19 };
+            transfer: 16, paid: 17, source: 18, uid: 19, trip: 20 };
 const ST = { NEW: 'Шинэ', CHECK: 'Төлбөр шалгах', OK: 'Баталгаажсан', CANCEL: 'Цуцалсан' };
 const SITE_SOURCE = 'Сайт';
 const TRANSFERS = { pick: ['Тосох', 1], drop: ['Үдэх', 1], both: ['Тосох ба үдэх', 1] };
@@ -219,24 +219,50 @@ function adminList_(d) {
   if (n < 1) return { ok: true, items: [], ical: ScriptApp.getService().getUrl() + '?action=ical' };
   const rows = sh.getRange(2, 1, n, HEADERS.length).getValues();
   const items = rows
-    .filter(r => r[C.status] !== ST.CANCEL && ymd_(r[C.out]) >= today)
-    .map(r => ({
+    .map((r, i) => ({ r: r, i: i }))
+    .filter(x => ymd_(x.r[C.out]) >= today && (x.r[C.status] !== ST.CANCEL || (x.r[C.trip] && x.r[C.source] !== 'Trip.com')))
+    .map(x => Object.assign({ key: rowKey_(x.r, x.i), trip: x.r[C.trip] ? ymd_(x.r[C.trip]) : '' }, rowItem_(x.r)));
+  return { ok: true, items: items.sort((a, b) => a.checkin < b.checkin ? -1 : 1), ical: ScriptApp.getService().getUrl() + '?action=ical' };
+}
+
+function rowKey_(r, i) { return String(r[C.code] || r[C.uid] || 'row' + (i + 2)); }
+
+function rowItem_(r) {
+  return ({
       code: String(r[C.code] || ''), status: String(r[C.status] || ST.NEW), name: String(r[C.name]),
       phone: String(r[C.phone]), email: String(r[C.email] || ''), checkin: ymd_(r[C.in]), checkout: ymd_(r[C.out]),
       nights: r[C.nights], guests: r[C.guests], total: String(r[C.total]), transfer: String(r[C.transfer] || ''),
       tour: String(r[C.tour] || ''), note: String(r[C.note] || ''), lang: String(r[C.lang] || ''),
       source: String(r[C.source] || SITE_SOURCE), paid: r[C.paid] ? ymd_(r[C.paid]) : ''
-    }))
-    .sort((a, b) => a.checkin < b.checkin ? -1 : 1);
-  return { ok: true, items: items, ical: ScriptApp.getService().getUrl() + '?action=ical' };
+    });
+}
+
+// Код, гадны ID эсвэл мөрийн дугаараар мөр олно
+function findByKey_(sh, key) {
+  key = String(key || '');
+  if (/^SG\d{4}$/i.test(key)) return findByCode_(sh, key.toUpperCase());
+  const n = sh.getLastRow() - 1;
+  if (n < 1 || !key) return null;
+  const rows = sh.getRange(2, 1, n, HEADERS.length).getValues();
+  const i = rows.findIndex((r, j) => rowKey_(r, j) === key);
+  return i < 0 ? null : { index: i + 2, row: rows[i] };
 }
 
 function adminSet_(d) {
   const denied = adminGuard_(d.password);
   if (denied) return denied;
   const sh = getSheet_();
-  const f = findByCode_(sh, String(d.code || '').toUpperCase());
-  if (!f) return { ok: false, error: 'Захиалга олдсонгүй' };
+  const f = findByKey_(sh, d.key || d.code);
+  if (!f) return { ok: false, error: 'Захиалга олдсонгүй. "Шинэчлэх" дарна уу.' };
+  if (d.op === 'trip_done') {             // Trip.com дээр хаасан / Trip.com захиалгыг шалгасан
+    sh.getRange(f.index, C.trip + 1).setValue(new Date());
+    return { ok: true };
+  }
+  if (d.op === 'trip_reopened') {         // Цуцлагдсан захиалгын өдрийг Trip.com дээр дахин нээсэн
+    sh.getRange(f.index, C.trip + 1).setValue('');
+    return { ok: true };
+  }
+  if (f.row[C.source] && f.row[C.source] !== SITE_SOURCE) return { ok: false, error: f.row[C.source] + '-ийн захиалгыг тэндээ удирдана.' };
   if (d.op === 'confirm') {
     sh.getRange(f.index, C.status + 1).setValue(ST.OK);
     sh.getRange(f.index, C.paid + 1).setValue(new Date());
