@@ -316,6 +316,8 @@ function syncOta() {
   lock.waitLock(20000);
   try {
     const sh = getSheet_(), today = ymd_(new Date());
+    // ~10 сараас цаашхи "хаалттай" өдрүүд = OTA-ийн хуанлийн төгсгөл (захиалга биш) → алгасна
+    const horizon = ymd_(new Date(Date.now() + 300 * 864e5));
     const n = sh.getLastRow() - 1;
     const rows = n > 0 ? sh.getRange(2, 1, n, HEADERS.length).getValues() : [];
     feeds.forEach(feed => {
@@ -324,7 +326,7 @@ function syncOta() {
       catch (err) { Logger.log(feed.name + ': ' + err); return; }
       if (!events) return;   // Татаж чадаагүй бол юуг ч цуцлахгүй
       const seen = {};
-      events.filter(ev => ev.to > today).forEach(ev => {
+      events.filter(ev => ev.to > today && ev.from <= horizon).forEach(ev => {
         const uid = feed.name + ':' + ev.uid;
         seen[uid] = true;
         const i = rows.findIndex(r => r[C.uid] === uid);
@@ -353,7 +355,7 @@ function syncOta() {
         if (r[C.source] === feed.name && r[C.status] !== ST.CANCEL && !seen[r[C.uid]] && ymd_(r[C.out]) > today) {
           sh.getRange(i + 2, C.status + 1).setValue(ST.CANCEL);
           r[C.status] = ST.CANCEL;
-          mailOta_(feed.name + ' захиалга цуцлагдлаа', { from: ymd_(r[C.in]), to: ymd_(r[C.out]), summary: r[C.name] }, feed.name);
+          if (ymd_(r[C.in]) <= horizon) mailOta_(feed.name + ' захиалга цуцлагдлаа', { from: ymd_(r[C.in]), to: ymd_(r[C.out]), summary: r[C.name] }, feed.name);
         }
       });
     });
